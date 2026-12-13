@@ -39,11 +39,12 @@ Quand tu modifies une page, pense à modifier aussi sa version dans l'autre lang
 
 | Rôle | Couleur |
 |---|---|
-| Rouge vin (principal) | `#6D1735` |
-| Bordeaux (secondaire) | `#8F2948` |
-| Bleu nuit (texte) | `#14243A` |
-| Ivoire (fond) | `#FAF7F5` |
-| Vert profond (AgriFlash seulement, couleur du logo) | `#105024` |
+| Oxblood (accent) | `#5B1513` |
+| Pink Plaster | `#EABAB4` |
+| Majorelle Blue | `#453EDB` |
+| Ivoire (fond) | `#FFFCF7` |
+| Surface secondaire | `#F5EDE7` |
+| Texte | `#302423` |
 
 Polices : Playfair Display (titres), Inter (texte), JetBrains Mono (dates), Caveat (manuscrit).
 
@@ -61,6 +62,10 @@ Polices : Playfair Display (titres), Inter (texte), JetBrains Mono (dates), Cave
    - `src` : le chemin de la photo ;
    - `alt` : une description de la photo (pour l'accessibilité) ;
    - `figcaption` : la légende.
+
+### Ajouter les photos MoNaJeL
+
+Dépose les trois fichiers suivants dans le dossier `photos/` à la racine du projet : `cnjl2024-delegues-bureau-national.jpg`, `cnjl2024-pitch-gracia.jpg` et `cnjl2024-portrait-gracia.jpg`. Les pages `engagements.html` et `en/engagements.html` les afficheront au rechargement dès que chaque fichier sera présent.
 
 ### Ajouter un projet
 
