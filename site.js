@@ -4,7 +4,7 @@
   var en = document.documentElement.lang === 'en';
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* First-visit portrait/name intro: preload page images/fonts and keep it short. */
+  /* First-visit cinematic intro: preload page images/fonts, with a readable minimum. */
   var intro = document.querySelector('.intro-loader');
   if (intro && !reduced && document.documentElement.classList.contains('intro-loading')) {
     var introImages = Array.prototype.map.call(document.images, function (image) {
@@ -21,14 +21,16 @@
       });
     });
     var fontReady = document.fonts && document.fonts.ready ? document.fonts.ready.catch(function () {}) : Promise.resolve();
-    var introMinimum = new Promise(function (resolve) { window.setTimeout(resolve, 1600); });
+    var introMinimum = new Promise(function (resolve) { window.setTimeout(resolve, 2450); });
     Promise.allSettled(introImages.concat([fontReady, introMinimum])).then(function () {
       window.clearTimeout(window.__kgIntroFailsafe);
       try { sessionStorage.setItem('kg-intro-seen', '1'); } catch (error) {}
       document.documentElement.classList.remove('intro-loading');
       document.body.classList.add('intro-complete');
-      intro.hidden = true;
-      window.setTimeout(function () { document.body.classList.remove('intro-complete'); }, 1200);
+      window.setTimeout(function () {
+        intro.hidden = true;
+        document.body.classList.remove('intro-complete');
+      }, 1500);
     });
   }
 
@@ -141,12 +143,15 @@
   }
 
   /* Accessible image lightbox with keyboard navigation */
+  var photoSelector = '.galerie img, .cas-hero figure img, .photo-hero img, .prix figure img, .eng-photo-grid img, .eng-photo img';
   function getPhotos() {
-    return Array.prototype.slice.call(document.querySelectorAll(
-      '.galerie img, .cas-hero figure img, .photo-hero img, .prix figure img'
-    )).filter(function (img) { return img.offsetParent !== null; });
+    return Array.prototype.slice.call(document.querySelectorAll(photoSelector)).filter(function (img) {
+      var figure = img.closest('figure');
+      return img.offsetParent !== null && !(figure && figure.hidden);
+    });
   }
-  if (!getPhotos().length || typeof HTMLDialogElement === 'undefined') return;
+  var photoCandidates = Array.prototype.slice.call(document.querySelectorAll(photoSelector));
+  if (!photoCandidates.length || typeof HTMLDialogElement === 'undefined') return;
 
   var labels = en
     ? { label: 'Photo viewer', close: 'Close', prev: 'Previous photo', next: 'Next photo' }
@@ -177,13 +182,16 @@
     dialog.querySelector('.v-prec').hidden = dialog.querySelector('.v-suiv').hidden = photos.length < 2;
   }
 
-  getPhotos().forEach(function (image) {
+  photoCandidates.forEach(function (image) {
     image.style.cursor = 'zoom-in';
     image.setAttribute('tabindex', '0');
     image.setAttribute('role', 'button');
     image.setAttribute('aria-label', (en ? 'Enlarge: ' : 'Agrandir : ') + image.alt);
     function open() {
-      showPhoto(getPhotos().indexOf(image));
+      var visiblePhotos = getPhotos();
+      var photoIndex = visiblePhotos.indexOf(image);
+      if (photoIndex < 0) return;
+      showPhoto(photoIndex);
       dialog.showModal();
     }
     image.addEventListener('click', open);

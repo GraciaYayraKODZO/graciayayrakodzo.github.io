@@ -18,7 +18,7 @@
 <script>try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('kg-intro-seen')){document.documentElement.classList.add('intro-loading');window.__kgIntroFailsafe=setTimeout(function(){document.documentElement.classList.remove('intro-loading');if(document.body)document.body.classList.add('intro-complete')},8000)}}catch(e){}</script>
 </head>
 <body>
-<div class="intro-loader" aria-hidden="true"><div class="intro-loader__stage"><span class="intro-loader__word intro-loader__word--left">KODZO</span><img class="intro-loader__portrait" src="photos/portrait-cutout.webp" alt="" fetchpriority="high"><span class="intro-loader__word intro-loader__word--right">Yayra<br>Gracia</span></div></div>
+<div class="intro-loader" aria-hidden="true"><div class="intro-loader__stage"><span class="intro-loader__word intro-loader__word--left"><span>K</span><span>O</span><span>D</span><span>Z</span><span>O</span></span><span class="intro-loader__line"></span><img class="intro-loader__portrait" src="photos/portrait-cutout.webp" alt="" fetchpriority="high"><span class="intro-loader__word intro-loader__word--right">Yayra<br>Gracia</span></div></div>
 <a class="lien-evitement" href="#contenu">Passer au contenu</a>
 <header class="top">
   <div class="wrap">
@@ -27,7 +27,7 @@
       <span><b>KODZO Yayra Gracia</b><small>Développement · Produit · Impact</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
-      <a href="#a-propos">À propos</a><a href="#projets">Projets</a><a href="parcours.html">Parcours</a><a href="distinctions.html">Distinctions</a><a href="#presse">Presse</a><a href="cv.html">CV</a><a href="#contact">Contact</a>
+      <a href="#a-propos">À propos</a><a href="#projets">Projets</a><a href="parcours.html">Parcours</a><a href="distinctions.html">Distinctions</a><a href="#presse">Presse &amp; mentions</a><a href="cv.html">CV</a><a href="#contact">Contact</a>
     </nav>
     <div class="nav-tools">
       <div class="lang" role="group" aria-label="Langue"><a href="index.html" hreflang="fr" lang="fr" aria-current="true">FR</a><a href="en/index.html" hreflang="en" lang="en">EN</a></div>
@@ -39,7 +39,11 @@
   <section class="hero" id="accueil">
     <div class="wrap">
       <div class="hero-copy">
-        <h1><span class="hero-name hero-name--left">KODZO</span><span class="hero-name hero-name--right"><em>Yayra<br>Gracia</em></span></h1>
+        <p class="hero-greeting">Bonjour, je suis</p>
+        <h1 aria-label="KODZO"><span class="hero-name hero-name--left" aria-hidden="true"><span>K</span><span>O</span><span>D</span><span>Z</span><span>O</span></span></h1>
+        <p class="hero-script-name">Yayra Gracia</p>
+        <p class="hero-intro">Étudiante en Développement Web &amp; Mobile, fondatrice d’AgriFlash et passionnée par la création de solutions utiles.<span>Développer. Entreprendre. Inspirer.</span></p>
+        <nav class="hero-actions" aria-label="Explorer le portfolio"><a class="hero-link" href="parcours.html">Découvrir mon parcours <span aria-hidden="true">↗</span></a><a class="hero-link" href="#projets">Voir mes projets <span aria-hidden="true">↗</span></a></nav>
       </div>
       <figure class="photo-hero">
         <div class="hero-image-frame"><img class="hero-portrait" src="photos/portrait-cutout.webp" alt="Portrait professionnel de KODZO Yayra Gracia" fetchpriority="high"></div>
@@ -64,7 +68,7 @@
         <a class="projet project-row" href="projet-ecocomfort.html"><span class="project-no">03</span><span class="project-name">EcoComfort</span><span class="project-type">Santé · Fondatrice · 2026</span><span class="project-desc">Des protections hygiéniques lavables, conçues avec des matériaux réutilisés.</span><span class="project-arrow" aria-hidden="true">↗</span></a>
         <a class="projet project-row" href="projet-acadpro.html"><span class="project-no">04</span><span class="project-name">AcadPro</span><span class="project-type">Éducation · Communication & prospection · 2026</span><span class="project-desc">Prospection auprès de plus de 60 établissements privés.</span><span class="project-arrow" aria-hidden="true">↗</span></a>
       </div>
-      <p class="section-footnote">Chaque page projet détaille le contexte, ma contribution et les résultats disponibles.</p>
+
     </div>
   </section>
 
@@ -81,14 +85,14 @@
 
   <section class="press-section" id="presse">
     <div class="wrap">
-      <div class="titre-sec section-heading"><p class="section-kicker">04 — Couverture</p><h2>Ils parlent de mon travail.</h2></div>
-      <a class="media-feature" href="https://media.secretsdelatech.com/kodzo-yayra-gracia-revelation-jeune-talent-tech-feminin" target="_blank" rel="noopener noreferrer"><span class="media-source">Secrets de la Tech <span>· 11 décembre 2026</span></span><span class="media-title">Femmes et IA Awards : Kodzo Yayra Gracia récompensée pour son parcours dans le numérique au Togo</span><span class="media-cta">Lire l’article <span aria-hidden="true">↗</span></span></a>
-      <p class="section-footnote">La rubrique pourra accueillir d’autres articles et interviews au fil de leur publication.</p>
+      <div class="titre-sec section-heading"><p class="section-kicker">04 — Presse &amp; mentions</p><h2>Articles et mentions institutionnelles.</h2></div>
+      <a class="media-feature" href="https://media.secretsdelatech.com/kodzo-yayra-gracia-revelation-jeune-talent-tech-feminin" target="_blank" rel="noopener noreferrer"><span class="media-source">Presse · Secrets de la Tech <span>· 11 décembre 2026</span></span><span class="media-title">Femmes et IA Awards : Kodzo Yayra Gracia récompensée pour son parcours dans le numérique au Togo</span><span class="media-cta">Lire l’article <span aria-hidden="true">↗</span></span></a>
+      <a class="media-feature media-institution" href="https://www.linkedin.com/posts/pawoubatana_ipnet-femmesetia-techaufaezminin-activity-7537236967390957569-Ps9t" target="_blank" rel="noopener noreferrer"><span class="media-source">Mention institutionnelle · iPNet Institute of Technology <span>· 2026</span></span><span class="media-title">Félicitations de Pawou P. Batana à Gracia pour le prix « Révélation jeune talent tech féminin » des Femmes &amp; IA Awards.</span><span class="media-cta">Voir le post LinkedIn <span aria-hidden="true">↗</span></span></a>
     </div>
   </section>
 
   <section class="now-section" id="maintenant">
-    <div class="wrap now-grid"><p class="section-kicker">05 — En ce moment</p><h2>Ce qui avance.</h2><div class="now-item"><span>01</span><div><h3>AgriFlash</h3><p>Développement de la plateforme et validation de son modèle.</p></div><a href="https://agriflash-tg.com" rel="noopener noreferrer">Visiter <span aria-hidden="true">↗</span></a></div><div class="now-item"><span>02</span><div><h3>Startup Loop · Innov’Up</h3><p>Accompagnement entrepreneurial autour d’AgriFlash.</p></div><span class="now-status">En cours</span></div><div class="now-item"><span>03</span><div><h3>NanaTech 2026</h3><p>Programme de développement de projets numériques, terminé en octobre.</p></div><span class="now-status">Terminé</span></div></div>
+      <div class="wrap now-grid"><p class="section-kicker">05 — En ce moment</p><h2>Ce qui avance.</h2><div class="now-item"><span>01</span><div><h3>AgriFlash</h3><p>Développement de la plateforme et validation de son modèle.</p></div><a href="https://agriflash-tg.com" rel="noopener noreferrer">Visiter <span aria-hidden="true">↗</span></a></div><div class="now-item"><span>02</span><div><h3>Startup Loop · Innov’Up (FEFA-TOGO)</h3><p>Accompagnement de six mois à Lomé : formation, coaching et suivi. Je travaille sur la proposition de valeur d’AgriFlash, sa validation auprès des producteurs et son pitch.</p></div><span class="now-status">En cours</span></div><div class="now-item"><span>03</span><div><h3>Nana Tech Summer Camp · Djanta Tech Hub</h3><p>Préincubation de trois semaines pour les femmes dans la Tech. Membre de l’équipe AgriFlash; attestation délivrée le 6 novembre 2026.</p></div><span class="now-status">Terminé</span></div></div>
   </section>
 
   <section class="gallery-section" id="images">
@@ -99,7 +103,7 @@
         <figure data-g="femmesia"><img src="photos/femmes-ia-award.webp" alt="Gracia présente son trophée et son diplôme Femmes et IA Awards 2026" loading="lazy"><figcaption>Femmes et IA Awards · 2026</figcaption></figure>
         <figure data-g="femmesia"><img src="photos/femmes-ia-award-ceremony.webp" alt="Gracia lors de la remise des Femmes et IA Awards 2026, avec son trophée et son diplôme" loading="lazy"><figcaption>Forum Femmes et IA · cérémonie 2026</figcaption></figure>
         <figure data-g="tcc"><img src="photos/tcc-cheque-vainqueur.jpg" alt="Réception du prix du TCC Hack &amp; Defend" loading="lazy"><figcaption>TCC Hack &amp; Defend · 2026</figcaption></figure>
-        <figure data-g="qylc"><img src="photos/qylc-cheque.jpg" alt="Gracia tient le chèque de la première place du QYLC 2026" loading="lazy"><figcaption>QYLC · Leadership &amp; Impact social · 2026</figcaption></figure>
+        <figure data-g="qylc"><img src="photos/qylc-english-action-club.jpg" alt="Remise du chèque de 1 000 000 FCFA à l’English Action Club, lauréat du QYLC 2026" loading="lazy"><figcaption>Remise du prix · English Action Club · QYLC 2026</figcaption></figure>
         <figure data-g="qylc"><img src="photos/QYLC2023.jpg" alt="Remise du chèque au groupe lauréat du premier prix du Qavah Youth Leadership Challenge 2023" width="1016" height="762" loading="lazy"><figcaption>Qavah Youth Leadership Challenge · 1er prix · 2023</figcaption></figure>
         <figure data-g="agriflash"><img src="photos/pitch-agriflash.jpg" alt="Présentation du projet AgriFlash lors d’un événement" loading="lazy"><figcaption>Présentation d’AgriFlash</figcaption></figure>
         <figure data-g="tcc agriflash"><img src="photos/tcc-pitch.jpg" alt="Pitch d’AgriFlash devant le jury du TCC Hack &amp; Defend" loading="lazy"><figcaption>AgriFlash · TCC Hack &amp; Defend</figcaption></figure>
@@ -111,9 +115,9 @@
 </main>
 <footer class="pied footer-pro" id="contact">
   <div class="wrap footer-grid">
-    <div class="footer-lead"><p class="section-kicker">Contact</p><h2>Un projet utile à faire avancer&nbsp;?</h2><p>Développement web et mobile, conception de produit et initiatives à impact.</p><a class="btn plein" href="mailto:grkodzo07@gmail.com">Écrire à Gracia <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-lead"><p class="section-kicker">Contact</p><h2>Un projet utile à faire avancer&nbsp;?</h2><p>Développement web et mobile, conception de produit et initiatives à impact.</p><a class="btn plein" href="mailto:kodzoyayragracia@gmail.com">Écrire à Gracia <span aria-hidden="true">↗</span></a></div>
     <div class="footer-column"><h3>Explorer le portfolio</h3><nav class="footer-links" aria-label="Explorer le portfolio"><a href="#projets">Projets</a><a href="parcours.html">Parcours</a><a href="engagements.html">Engagements</a><a href="distinctions.html">Distinctions</a><a href="#images">Galerie</a><a href="cv.html">CV français / anglais</a></nav></div>
-    <div class="footer-column"><h3>Contact et profils</h3><nav class="footer-links" aria-label="Contact et profils"><a href="mailto:grkodzo07@gmail.com">grkodzo07@gmail.com</a><a href="https://www.linkedin.com/in/yayra-gracia-kodzo-a776b9321" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/GraciaYayraKODZO" rel="noopener noreferrer">GitHub ↗</a></nav></div>
+    <div class="footer-column"><h3>Contact et profils</h3><nav class="footer-links" aria-label="Contact et profils"><a href="mailto:kodzoyayragracia@gmail.com">kodzoyayragracia@gmail.com</a><a href="https://www.linkedin.com/in/yayra-gracia-kodzo-a776b9321" rel="noopener noreferrer">LinkedIn ↗</a><a href="https://github.com/GraciaYayraKODZO" rel="noopener noreferrer">GitHub ↗</a></nav></div>
     <div class="copy"><span>© 2026 KODZO Yayra Gracia · Lomé, Togo</span><span>Développement · Produit · Impact</span></div>
   </div>
 </footer>
