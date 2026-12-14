@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@theme {
+  --color-wine-950: #2b0716;
+  --color-wine: #4f102a;
+  --color-wine-700: #6d1838;
+  --color-wine-500: #8c284c;
+  --color-oxblood: #5b1513;
+  --color-coral: #ef6f87;
+  --color-blush: #f5d5d9;
+  --color-cream: #f6efe8;
+  --color-paper: #fbf7f3;
+  --color-ivory: #fffcf7;
+  --color-sage: #c4d4bc;
+  --color-sage-deep: #455947;
+  --color-gold: #d6a45d;
+  --color-ink: #241019;
+  --color-muted: #6f5f64;
+
+  --font-display: "Syne Variable", "Syne", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "DM Sans Variable", "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+
+  --ease-editorial: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --animate-marquee: marquee 38s linear infinite;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-wine);
+  color: var(--color-cream);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 3px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+}
+
+/* ---------- layout helpers ---------- */
+.container-x {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 2rem;
+  }
+}
+
+.section {
+  position: relative;
+  padding-block: clamp(4.25rem, 9vw, 8.5rem);
+}
+
+.hairline {
+  border-color: color-mix(in srgb, var(--color-wine) 16%, transparent);
+}
+
+/* ---------- texture ---------- */
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* ---------- typography utilities ---------- */
+.display-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.15px var(--color-cream);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.rule-dot::before {
+  content: "✽";
+  margin-right: 0.6em;
+  color: var(--color-coral);
+  font-size: 0.9em;
+}
+
+/* ---------- links ---------- */
+.link-line {
+  position: relative;
+  padding-bottom: 2px;
+}
+
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s var(--ease-editorial);
+}
+
+.link-line:hover::after,
+.link-line:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* ---------- reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.75s var(--ease-editorial), transform 0.75s var(--ease-editorial);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.page-enter {
+  animation: page-in 0.55s var(--ease-editorial) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- petals ---------- */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.petal {
+  position: absolute;
+  top: -8vh;
+  left: var(--left);
+  width: var(--size);
+  height: var(--size);
+  opacity: 0;
+  color: var(--color);
+  animation: petal-fall var(--duration) linear var(--delay) infinite;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 1px 1px rgba(43, 7, 22, 0.08));
+}
+
+.petal svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg) scale(0.85);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--opacity);
+  }
+  85% {
+    opacity: var(--opacity);
+  }
+  100% {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin)) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- marquee ---------- */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: var(--animate-marquee);
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- cards ---------- */
+.card-lift {
+  transition: transform 0.4s var(--ease-editorial), box-shadow 0.4s var(--ease-editorial),
+    border-color 0.4s var(--ease-editorial);
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-coral);
+  box-shadow: 8px 8px 0 0 color-mix(in srgb, var(--color-wine) 12%, transparent);
+}
+
+.image-zoom img {
+  transition: transform 0.7s var(--ease-editorial), filter 0.7s var(--ease-editorial);
+}
+
+.image-zoom:hover img {
+  transform: scale(1.035);
+}
+
+/* ---------- viewer ---------- */
+.viewer-backdrop {
+  background: rgba(30, 8, 19, 0.9);
+  backdrop-filter: blur(6px);
+}
+
+/* ---------- scrollbar (subtle, editorial) ---------- */
+.viewer-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--color-cream) 30%, transparent) transparent;
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal,
+  .page-enter,
+  .card-lift,
+  .image-zoom img,
+  .link-line::after {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .petal,
+  .petal-layer {
+    display: none !important;
+  }
+  .marquee-track {
+    animation: none !important;
+  }
+}
+
+/* ---------- print (CV page) ---------- */
+@media print {
+  .grain::before,
+  .petal-layer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

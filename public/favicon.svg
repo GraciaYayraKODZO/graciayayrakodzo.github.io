@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Graa">
+  <rect width="64" height="64" rx="10" fill="#4F102A" />
+  <path d="M8 52h48" stroke="#EF6F87" stroke-width="2" />
+  <text x="29" y="45" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#F6EFE8" text-anchor="middle">G</text>
+  <circle cx="47" cy="41" r="4.5" fill="#EF6F87" />
+</svg>
