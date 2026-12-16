@@ -61,8 +61,8 @@ export const awards: Award[] = [
     title: l('Top 20 — Prix des Jeunes Entrepreneurs', 'Top 20 — Young Entrepreneurs Award'),
     place: l('URBIS Foundation', 'URBIS Foundation'),
     desc: l(
-      'Avec EcoComfort, des serviettes hygiéniques lavables fabriquées à partir de matériaux recyclés. L’équipe d’URBIS Foundation souhaite accompagner le projet.',
-      'With EcoComfort, washable sanitary pads made from recycled materials. The URBIS Foundation team wants to support the project.',
+      'Avec EcoComfort, entreprise sociale de protections hygiéniques lavables et réutilisables. L’équipe d’URBIS Foundation souhaite accompagner le projet.',
+      'With EcoComfort, a social enterprise for washable, reusable sanitary protection. The URBIS Foundation team wants to support the project.',
     ),
   },
   {
@@ -90,24 +90,11 @@ export const selectivePrograms: SelectiveProgram[] = [
     desc: l('Boursière.', 'Scholarship recipient.'),
   },
   {
-    title: l('NanaTech 2026', 'NanaTech 2026'),
-    org: l('Djanta Tech Hub, avec le soutien de la GIZ', 'Djanta Tech Hub, supported by GIZ'),
-    desc: l('Sélectionnée avec AgriFlash.', 'Selected with AgriFlash.'),
-  },
-  {
     title: l('Startup Loop · Innov’Up 2026', 'Startup Loop · Innov’Up 2026'),
     org: l('FEFA-TOGO · Lomé', 'FEFA-TOGO · Lomé'),
     desc: l(
       'Programme d’accompagnement de six mois, sélectionnée avec AgriFlash.',
       'Six-month support programme, selected with AgriFlash.',
-    ),
-  },
-  {
-    title: l('Nana Tech Summer Camp 2026', 'Nana Tech Summer Camp 2026'),
-    org: l('Djanta Tech Hub', 'Djanta Tech Hub'),
-    desc: l(
-      'Préincubation de trois semaines pour les femmes dans la Tech ; attestation du 6 novembre 2026.',
-      'Three-week pre-incubation for women in Tech; certificate issued on 6 November 2026.',
     ),
   },
 ]

@@ -1,10 +1,12 @@
 import { useLanguage } from '../context/LanguageContext'
 import { awards, selectivePrograms } from '../data/awards'
 import { certifications } from '../data/certifications'
+import { pressItems } from '../data/press'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { pick } from '../lib/i18n'
 import { AwardRow } from '../components/cards'
 import { ArrowLink, PageHero, Reveal } from '../components/ui'
+import { ArrowUpRight } from 'lucide-react'
 import { ContactCta } from '../components/ContactCta'
 
 export function AwardsPage() {
@@ -41,9 +43,8 @@ export function AwardsPage() {
         <div className="container-x">
           <div className="mb-10 max-w-2xl">
             <p className="eyebrow text-coral">{t.awards.programsTitle}</p>
-            <h2 className="mt-3 text-[clamp(2rem,4.4vw,3.4rem)] text-wine">
-              {t.awards.programsIntro}
-            </h2>
+            <h2 className="mt-3 text-[clamp(2rem,4.4vw,3.4rem)] text-wine">{t.awards.programsTitle}</h2>
+            <p className="mt-3 max-w-2xl text-base leading-relaxed text-muted">{t.awards.programsIntro}</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {selectivePrograms.map((program, index) => (
@@ -97,6 +98,42 @@ export function AwardsPage() {
                 </div>
               )
             })}
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-cream">
+        <div className="container-x">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="eyebrow text-coral">{t.press.eyebrow}</p>
+              <h2 className="mt-3 text-[clamp(1.9rem,3.8vw,2.9rem)] text-wine">{t.press.title}</h2>
+            </div>
+            <ArrowLink to="press">{t.common.viewAll}</ArrowLink>
+          </div>
+          <div className="press-list">
+            {pressItems.map((item) => (
+              <a
+                key={item.id}
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="press-item group"
+              >
+                <div>
+                  <p className="press-item__kind">{pick(item.kind, lang)}</p>
+                  <p className="press-item__source">{pick(item.source, lang)}</p>
+                  <p className="press-item__source">{pick(item.date, lang)}</p>
+                </div>
+                <div>
+                  <h3 className="font-display text-lg font-bold leading-snug text-wine transition-colors group-hover:text-coral md:text-xl">
+                    {pick(item.title, lang)}
+                  </h3>
+                  <p className="press-item__desc">{pick(item.desc, lang)}</p>
+                </div>
+                <ArrowUpRight size={20} className="hidden text-coral md:block" />
+              </a>
+            ))}
           </div>
         </div>
       </section>

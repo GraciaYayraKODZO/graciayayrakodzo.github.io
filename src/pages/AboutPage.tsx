@@ -29,48 +29,37 @@ export function AboutPage() {
       </PageHero>
 
       <section className="section bg-paper">
-        <div className="container-x grid gap-12 md:grid-cols-[0.78fr_1.22fr] md:items-start md:gap-16">
-          <Reveal>
-            <div className="relative mx-auto max-w-sm">
-              <div className="absolute -right-3 -top-3 h-full w-full border border-coral/60" />
-              <img
-                src={profile.portrait}
-                alt={profile.displayName}
-                width={1122}
-                height={1402}
-                className="relative aspect-[4/5] w-full object-cover"
-              />
-              <span className="absolute -bottom-3 -left-3 bg-wine px-3 py-2 text-[9px] font-bold uppercase tracking-[0.16em] text-cream">
-                {pick(profile.location, lang)} ✽
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={100}>
-            <div className="max-w-xl">
-              <h2 className="text-balance text-[clamp(1.8rem,3.4vw,2.6rem)] text-wine">
-                {pick(profile.headline, lang)}
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-muted">{pick(profile.shortBio, lang)}</p>
-              <p className="mt-4 text-base leading-relaxed text-muted">{t.about.pillarsIntro}</p>
-
-              <div className="mt-9 grid gap-5 sm:grid-cols-2">
-                {profile.pillars.map((pillar, index) => (
-                  <div key={pillar.id} className="border-l-2 border-coral/70 pl-4">
-                    <span className="font-display text-xs font-extrabold text-coral">
-                      0{index + 1}
-                    </span>
-                    <h3 className="mt-1 font-display text-base font-bold text-wine">
-                      {pick(pillar.title, lang)}
-                    </h3>
-                    <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-                      {pick(pillar.text, lang)}
-                    </p>
-                  </div>
+        <div className="container-x">
+          <p className="eyebrow text-coral">{t.about.storyTitle}</p>
+          <div className="mt-6 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+            <h2 className="text-balance text-[clamp(1.9rem,4.2vw,3.2rem)] text-wine">
+              {t.about.story1}
+            </h2>
+            <div>
+              <p className="text-base leading-relaxed text-muted md:text-lg">{t.about.story2}</p>
+              <div className="mt-8 flex flex-wrap gap-2">
+                {profile.pillars.map((pillar) => (
+                  <Tag key={pillar.id}>{pick(pillar.title, lang)}</Tag>
                 ))}
               </div>
+              <div className="mt-9 flex flex-wrap items-center gap-7">
+                <ArrowLink to="projects">{t.about.ctaProjects}</ArrowLink>
+                <ArrowLink to="cv">{t.about.ctaCv}</ArrowLink>
+              </div>
             </div>
-          </Reveal>
+          </div>
+
+          <div className="mt-16 grid gap-5 border-t border-wine/15 pt-10 sm:grid-cols-2 lg:grid-cols-5">
+            {profile.pillars.map((pillar, index) => (
+              <div key={pillar.id} className="border-l-2 border-coral/70 pl-4">
+                <span className="font-display text-xs font-extrabold text-coral">0{index + 1}</span>
+                <h3 className="mt-1 font-display text-base font-bold text-wine">
+                  {pick(pillar.title, lang)}
+                </h3>
+                <p className="mt-1.5 text-[13px] leading-relaxed text-muted">{pick(pillar.text, lang)}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 

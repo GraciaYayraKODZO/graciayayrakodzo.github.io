@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowLeft, ArrowRight, Download, ExternalLink, Minus, Plus, RotateCcw, X } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import type { ViewerItem } from '../context/LightboxContext'
 import { pick } from '../lib/i18n'
 import { PdfDocument } from './PdfDocument'
-import { cn } from '../lib/utils'
+
 
 interface LightboxProps {
   items: ViewerItem[]
@@ -32,12 +32,15 @@ export function Lightbox({ items, index, onIndexChange, onClose }: LightboxProps
   const maxZoom = 3
   const many = items.length > 1
 
-  // Reset view when the visitor moves to another document.
-  useEffect(() => {
-    setZoom(1)
-    setPage(1)
-    setPageCount(1)
-  }, [index])
+  const goTo = useCallback(
+    (nextIndex: number) => {
+      setZoom(1)
+      setPage(1)
+      setPageCount(1)
+      onIndexChange(nextIndex)
+    },
+    [onIndexChange],
+  )
 
   // Focus, restore focus, lock scroll and handle keyboard.
   useEffect(() => {
@@ -52,11 +55,11 @@ export function Lightbox({ items, index, onIndexChange, onClose }: LightboxProps
       }
       if (event.key === 'ArrowRight') {
         event.preventDefault()
-        onIndexChange((index + 1) % items.length)
+        goTo((index + 1) % items.length)
       }
       if (event.key === 'ArrowLeft') {
         event.preventDefault()
-        onIndexChange((index - 1 + items.length) % items.length)
+        goTo((index - 1 + items.length) % items.length)
       }
       if (event.key === '+' || event.key === '=') {
         event.preventDefault()
@@ -87,8 +90,7 @@ export function Lightbox({ items, index, onIndexChange, onClose }: LightboxProps
       window.clearTimeout(timer)
       restoreRef.current?.focus?.()
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, items.length, minZoom, maxZoom, onClose, onIndexChange])
+  }, [index, items.length, minZoom, maxZoom, onClose, goTo])
 
   if (!item) return null
 
@@ -122,7 +124,7 @@ export function Lightbox({ items, index, onIndexChange, onClose }: LightboxProps
         </div>
 
         <div className="flex items-center gap-1.5">
-          <div className="mr-1 hidden items-center border border-cream/25 sm:flex">
+          <div className="mr-1 flex items-center border border-cream/25">
             <button
               type="button"
               onClick={() => changeZoom(-0.25)}
@@ -215,30 +217,29 @@ export function Lightbox({ items, index, onIndexChange, onClose }: LightboxProps
         }}
       >
         {isPdf ? (
-          <div className="mx-auto w-full max-w-4xl px-4 py-6 md:px-8">
+          <div className="h-full w-full p-3 md:p-6">
             <PdfDocument
               url={item.src}
               page={page}
               zoom={zoom}
+              fit="contain"
               onPageCount={setPageCount}
+              className="h-full w-full"
             />
           </div>
         ) : (
           <div
-            className="flex min-h-full items-center justify-center p-4 md:p-10"
+            className="flex h-full w-full items-center justify-center p-3 md:p-8"
             onDoubleClick={() => setZoom((value) => (value > 1 ? 1 : 2))}
           >
             <img
               src={item.src}
               alt={alt}
-              className={cn(
-                'max-h-[70vh] object-contain shadow-2xl transition-transform duration-300 ease-out',
-                zoom > 1 && 'max-h-none',
-              )}
+              className="object-contain shadow-2xl transition-transform duration-300 ease-out"
               style={
                 zoom > 1
-                  ? { width: `${zoom * 100}%`, maxWidth: `${zoom * 100}%` }
- : undefined
+                  ? { height: `${zoom * 100}%`, width: 'auto', maxWidth: 'none' }
+                  : { height: '100%', width: '100%' }
               }
             />
           </div>
@@ -248,7 +249,7 @@ export function Lightbox({ items, index, onIndexChange, onClose }: LightboxProps
           <>
             <button
               type="button"
-              onClick={() => onIndexChange((index - 1 + items.length) % items.length)}
+              onClick={() => goTo((index - 1 + items.length) % items.length)}
               aria-label={t.viewer.prev}
               className="absolute left-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center border border-cream/30 bg-wine/60 text-cream backdrop-blur hover:bg-coral hover:text-wine md:left-5"
             >
@@ -256,7 +257,7 @@ export function Lightbox({ items, index, onIndexChange, onClose }: LightboxProps
             </button>
             <button
               type="button"
-              onClick={() => onIndexChange((index + 1) % items.length)}
+              onClick={() => goTo((index + 1) % items.length)}
               aria-label={t.viewer.next}
               className="absolute right-2 top-1/2 grid h-11 w-11 -translate-y-1/2 place-items-center border border-cream/30 bg-wine/60 text-cream backdrop-blur hover:bg-coral hover:text-wine md:right-5"
             >

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><style>
+@font-face { font-family: 'Inter'; src: url('file:///vercel/sandbox/workspace/scripts/cv/fonts/inter-400.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Inter'; src: url('file:///vercel/sandbox/workspace/scripts/cv/fonts/inter-700.woff2') format('woff2'); font-weight: 700; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: 'Inter', Arial, Helvetica, sans-serif; color: #403735; font-size: 7pt; line-height: 1.48; }
+.page { position: relative; width: 595pt; height: 842pt; background: #fffdf8; overflow: hidden; }
+.band { position: absolute; top: 0; left: 0; right: 0; height: 5.2pt; background: #eabab4; }
+.sidebar { position: absolute; top: 27.8pt; left: 22.5pt; width: 156pt; height: 791.2pt; background: #f3ece6; }
+.photo { position: absolute; top: 18.3pt; left: 12.4pt; width: 83.2pt; height: 82.5pt; border-radius: 50%; overflow: hidden; background: #eabab4; }
+.photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }
+.side { position: absolute; left: 11.5pt; right: 10.8pt; }
+.side h2, .main h2 { font-size: 6.8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5b1513; margin: 0 0 2.4pt; padding: 0 0 2.2pt; border-bottom: 1px solid #eabab4; }
+.side p, .side ul { margin: 0; }
+.side ul { padding-left: 8pt; }
+.side li { margin-bottom: 1.6pt; }
+.side .label { font-size: 6.8pt; font-weight: 700; color: #5b1513; margin: 3.4pt 0 0; }
+.side .label:first-child { margin-top: 0; }
+.main { position: absolute; top: 28pt; left: 192.7pt; width: 379.5pt; }
+.kicker { font-family: 'Courier New', Courier, monospace; font-size: 6.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5b1513; }
+.name { font-family: 'Times New Roman', Times, serif; font-size: 25pt; font-weight: 700; color: #302423; margin: 6pt 0 0; line-height: 1; }
+.role { font-size: 8pt; color: #5d514d; margin-top: 6pt; }
+.rule { height: 1px; background: #ded2ca; margin: 11pt 0 8pt; }
+.section { margin-bottom: 0; }
+.section h2 { margin-bottom: 6pt; }
+p { margin: 0; }
+.item { margin-bottom: 5.4pt; }
+.item .head { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 4pt; }
+.item .date { font-family: 'Courier New', Courier, monospace; font-size: 6pt; color: #665b57; white-space: nowrap; text-align: right; }
+.item .body { margin-top: 2.2pt; }
+h3 { font-size: 7.1pt; font-weight: 700; color: #302423; margin: 0; line-height: 1.15; }
+.cols { display: grid; grid-template-columns: 208pt 1fr; column-gap: 7pt; }
+.cols ul { margin: 0; padding-left: 8pt; }
+.cols li { margin-bottom: 1.4pt; }
+.certs { font-size: 6.6pt; }
+.certs ul { margin: 0; padding-left: 8pt; }
+.certs li { margin-bottom: 1.2pt; }
+.foot { margin-top: 16pt; font-family: 'Courier New', Courier, monospace; font-size: 5.6pt; color: #665b57; }
+</style></head>
+<body><div class="page">
+  <div class="band"></div>
+  <aside class="sidebar">
+    <div class="photo"><img src="file:///vercel/sandbox/workspace/public/photos/portrait.jpg" alt=""></div>
+    <section class="side" style="top:145pt">
+      <h2>Contact</h2>
+      <div><div>Lomé (Togo)</div><div>kodzoyayragracia@gmail.com</div><div>LinkedIn : yayra-gracia-kodzo</div><div>GitHub : GraciaYayraKODZO</div><div>graciayayrakodzo.github.io</div></div>
+    </section>
+    <section class="side" style="top:211pt">
+      <h2>Compétences techniques</h2>
+      <div class="label">Web, mobile & PWA</div><p>HTML, CSS, JavaScript, React/Vite, Flutter/Dart</p><div class="label">Back-end & données</div><p>Node.js, Express, PostgreSQL, SQL, Prisma ORM, PHP, Python, Java</p><div class="label">Outils & IA</div><p>Git/GitHub, outils d’IA, prompt engineering, analyse critique des résultats</p>
+    </section>
+    <section class="side" style="top:347pt">
+      <h2>Compétences transversales</h2>
+      <p>Leadership et gestion de projets · entrepreneuriat et esprit d’initiative · résolution de problèmes · communication et prise de parole en public · travail en équipe · autonomie et adaptabilité · mentorat.</p>
+    </section>
+    <section class="side" style="top:434pt">
+      <h2>Langues</h2>
+      <p>Français (maternel) · Éwé (maternel) · Anglais (B2)</p>
+    </section>
+    <section class="side" style="top:486pt">
+      <h2>Centres d’intérêt</h2>
+      <p>Lecture · psychologie et comportements humains · musique et chant · voyages et découverte · pétanque.</p>
+    </section>
+  </aside>
+  <main class="main">
+    <div class="kicker">Développement web & mobile · Entrepreneuriat numérique</div>
+    <h1 class="name">KODZO Yayra Gracia</h1>
+    <div class="role">Fondatrice d’AgriFlash · Développeuse web & mobile</div>
+    <div class="rule"></div>
+    <div class="section"><h2>Profil</h2><p>Étudiante en développement web et mobile à iPNet Institute of Technology (2e année) et fondatrice d’AgriFlash, marketplace agritech qui relie petits producteurs et acheteurs pour réduire les pertes après récolte. J’aime transformer un problème observé en solution utile, puis apprendre au contact de ceux qui l’utilisent.</p></div>
+    <div class="section" style="margin-top:7pt"><h2>Projets & expériences</h2><div class="item"><div class="head"><h3>AgriFlash — Fondatrice & développeuse principale</h3><span class="date">Juin 2026 — aujourd’hui</span></div><div class="body">Marketplace agritech reliant petits producteurs et acheteurs pour réduire les pertes après récolte. MVP construit sur mon ordinateur (React, Node.js, Express, PostgreSQL), en ligne ; à la recherche d’utilisateurs. 1er prix au TCC Hack & Defend 2026 (4 juillet 2026).</div></div><div class="item"><div class="head"><h3>HANDOO — Responsable technique</h3><span class="date">2026</span></div><div class="body">Application mobile reliant clients et artisans, projet professionnel étudiant à iPNet démarré après la première année. Coordination technique, architecture et modélisation UML/Merise ; Flutter et Firebase.</div></div><div class="item"><div class="head"><h3>EcoComfort — Fondatrice et coordinatrice</h3><span class="date">2026</span></div><div class="body">Entreprise sociale qui produit des serviettes hygiéniques lavables et réutilisables. En production : les 30 paquets du premier lot ont été vendus. Top 20 du Prix des Jeunes Entrepreneurs, URBIS Foundation.</div></div><div class="item"><div class="head"><h3>AcadPro — Communication & prospection</h3><span class="date">2026</span></div><div class="body">Système de gestion scolaire. Prospection auprès des écoles privées de Lomé : base de plus de 60 établissements, stratégie et messages de lancement (18 septembre 2026).</div></div></div>
+    <div class="section" style="margin-top:7pt"><h2>Leadership & engagement</h2><div class="item"><div class="head"><h3>MoNaJeL — Vice-trésorière nationale</h3><span class="date">2024 — aujourd’hui</span></div><div class="body">Membre du premier Bureau national des jeunes leaders (BNJL). Modératrice et panéliste à la Journée internationale de la jeune fille, le 11 octobre 2025 à Kara.</div></div><div class="item"><div class="head"><h3>English Action Club — Pilotage</h3><span class="date">2026 — aujourd’hui</span></div><div class="body">Projet d’anglais appliqué à une formation en résine époxy ; 1re place au QYLC 2026 (Leadership & Impact social).</div></div><div class="item"><div class="head"><h3>Communauté SHIFT — Facilitatrice</h3><span class="date">2026</span></div><div class="body">Webinaire de leadership du 7 juin 2026.</div></div></div>
+    <div class="cols section" style="margin-top:7pt">
+      <div><h2>Formation & programmes</h2><div class="item"><div class="head"><h3>iPNet Institute of Technology</h3><span class="date">2025 — aujourd’hui</span></div><div class="body">Développement web & mobile · 2e année</div></div><div class="item"><div class="head"><h3>English Access Scholarship Program</h3><span class="date">2026 — 2028</span></div><div class="body">Ambassade des États-Unis à Lomé · boursière</div></div><div class="item"><div class="head"><h3>Baccalauréat scientifique, mention Bien</h3><span class="date">2025</span></div></div><div class="item"><div class="head"><h3>Startup Loop · Innov’Up (FEFA-TOGO)</h3><span class="date">2026</span></div><div class="body">Sélection · accompagnement en cours à l’incubateur</div></div><div class="item"><div class="head"><h3>Nana Tech Summer Camp · Djanta Tech Hub</h3><span class="date">2026</span></div><div class="body">Préincubation de 3 semaines (équipe AgriFlash)</div></div></div>
+      <div><h2>Distinctions</h2><ul><li>Révélation jeune talent tech féminin — Femmes et IA Awards 2026, avec le Tableau d’Honneur</li><li>1er prix — TCC Hack & Defend 2026 (AgriFlash)</li><li>1re place — QYLC 2026 (English Action Club)</li><li>Top 20 — Prix des Jeunes Entrepreneurs, URBIS Foundation 2026 (EcoComfort)</li><li>1er prix — première édition du Qavah Youth Leadership Challenge 2023</li></ul></div>
+    </div>
+    <div class="section certs" style="margin-top:7pt"><h2>Certifications</h2><ul><li>Cisco Networking Academy — Packet Tracer, Networking Basics, Python Essentials 1, English for IT 1 & 2</li><li>HP LIFE — 6 modules (e-mails, CV, petite entreprise, valeur, entrepreneuriat social, communication)</li><li>Microsoft AI Skills Fest 2026 — agent avec Microsoft Foundry</li><li>AfCFTA Digital Inclusion & Entrepreneurship Programme (ADIEP), Google Hustle Academy</li></ul></div>
+    <div class="foot">KODZO Yayra Gracia · CV professionnel · graciayayrakodzo.github.io</div>
+  </main>
+</div></body></html>

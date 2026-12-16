@@ -33,6 +33,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background-color: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -153,7 +154,530 @@ h4 {
   transform-origin: left;
 }
 
-/* ---------- reveal ---------- */
+/* ---------- signature manuscrite ---------- */
+@font-face {
+  font-family: 'Allura Signature';
+  src: url('/fonts/allura-signature.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hero-signature__wrap {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.12em 0.12em 0.04em;
+  transform: rotate(-3.5deg);
+}
+
+.hero-signature__text {
+  font-family: 'Allura Signature', 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: clamp(2.7rem, 5.4vw, 4.1rem);
+  line-height: 0.9;
+  color: var(--color-ivory);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.hero-signature__dot {
+  color: var(--color-coral);
+}
+
+.hero-signature__stroke {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  width: 100%;
+  height: 0.4em;
+  overflow: visible;
+}
+
+.hero-signature__stroke path {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+}
+
+.hero-signature__stroke-main {
+  stroke: var(--color-coral);
+  animation: signature-draw 1.15s var(--ease-editorial) 1.15s forwards;
+}
+
+.hero-signature__stroke-second {
+  stroke: var(--color-wine-700);
+  stroke-width: 2;
+  animation: signature-draw 0.95s var(--ease-editorial) 1.7s forwards;
+}
+
+@keyframes signature-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- signature manuscrite ---------- */
+@font-face {
+  font-family: 'Allura Signature';
+  src: url('/fonts/allura-signature.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+.hero-signature__wrap {
+  position: relative;
+  display: inline-block;
+  padding: 0 0.12em 0.12em 0.04em;
+  transform: rotate(-3.5deg);
+}
+
+.hero-signature__text {
+  font-family: 'Allura Signature', 'Brush Script MT', 'Segoe Script', cursive;
+  font-size: clamp(2.7rem, 5.4vw, 4.1rem);
+  line-height: 0.9;
+  color: var(--color-ivory);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+}
+
+.hero-signature__dot {
+  color: var(--color-coral);
+}
+
+.hero-signature__stroke {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.18em;
+  width: 100%;
+  height: 0.4em;
+  overflow: visible;
+}
+
+.hero-signature__stroke path {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+}
+
+.hero-signature__stroke-main {
+  stroke: var(--color-coral);
+  animation: signature-draw 1.15s var(--ease-editorial) 1.15s forwards;
+}
+
+.hero-signature__stroke-second {
+  stroke: var(--color-wine-700);
+  stroke-width: 2;
+  animation: signature-draw 0.95s var(--ease-editorial) 1.7s forwards;
+}
+
+@keyframes signature-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- intro ---------- */
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.intro__panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: var(--color-wine);
+}
+
+.intro__panel--top {
+  top: 0;
+  animation: intro-up 0.95s var(--ease-editorial) 1.35s forwards;
+}
+
+.intro__panel--bottom {
+  bottom: 0;
+  animation: intro-down 0.95s var(--ease-editorial) 1.35s forwards;
+}
+
+.intro__wordtext {
+  display: inline-block;
+}
+
+.intro__word {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(3rem, 10vw, 7rem);
+  color: var(--color-gold);
+  animation: intro-word-in 0.9s var(--ease-editorial) 0.1s both,
+    intro-word-out 0.5s var(--ease-editorial) 1.1s forwards;
+}
+
+.intro__wordtext span {
+  color: var(--color-coral);
+}
+
+.intro__rule {
+  position: absolute;
+  bottom: 30%;
+  left: 50%;
+  width: 0;
+  height: 1px;
+  background: var(--color-coral);
+  transform: translateX(-50%);
+  animation: intro-rule 0.9s var(--ease-editorial) 0.45s forwards;
+}
+
+@keyframes intro-up {
+  to {
+    transform: translateY(-101%);
+  }
+}
+
+@keyframes intro-down {
+  to {
+    transform: translateY(101%);
+  }
+}
+
+@keyframes intro-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    letter-spacing: 0.12em;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    letter-spacing: 0;
+  }
+}
+
+@keyframes intro-word-out {
+  to {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes intro-rule {
+  to {
+    width: 72px;
+  }
+}
+
+.hero__sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__sweep::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 58%
+  );
+  transform: translateX(-120%);
+  animation: hero-sweep 1.8s var(--ease-editorial) 1.2s forwards;
+  mix-blend-mode: screen;
+}
+
+@keyframes hero-sweep {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+/* ---------- hero field & watermark ---------- */
+.hero-field {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.hero__watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-display);
+  font-size: clamp(11rem, 30vw, 27rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(246, 239, 232, 0.1);
+  pointer-events: none;
+  user-select: none;
+  animation: watermark-drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes watermark-drift {
+  from {
+    transform: translate(-50%, -46%);
+  }
+  to {
+    transform: translate(-50%, -54%);
+  }
+}
+
+.hero__grid {
+  z-index: 2;
+}
+
+.hero-title {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.hero-word--3d {
+  animation: word-3d 1.05s var(--ease-editorial) both;
+  transform-origin: 50% 100%;
+}
+
+.hero-word--3d.hero-word--left {
+  animation-delay: 0.12s;
+}
+
+.hero-word--3d.hero-word--right {
+  animation-delay: 0.26s;
+}
+
+.hero-word--3d.hero-word--up {
+  animation-delay: 0.4s;
+}
+
+@keyframes word-3d {
+  from {
+    opacity: 0;
+    transform: rotateX(72deg) translateY(26%);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* ---------- séquence d'ouverture ---------- */
+body.opening {
+  --d-head: 0s;
+  --d-eyebrow: 0.3s;
+  --d-name: 0.6s;
+  --d-photo: 1.2s;
+  --d-call: 2s;
+  --d-lead: 2.8s;
+  --d-sticker: 3.4s;
+  --d-strip: 4s;
+}
+
+@media (max-width: 767px) {
+  body.opening {
+    --d-eyebrow: 0.2s;
+    --d-name: 0.45s;
+    --d-photo: 0.9s;
+    --d-call: 1.6s;
+    --d-lead: 2.2s;
+    --d-sticker: 2.7s;
+    --d-strip: 3.2s;
+  }
+}
+
+@keyframes open-fade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes open-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes open-letter {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes open-photo {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes open-sticker {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.88) rotate(6deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.03) rotate(6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes open-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+body.opening .site-header {
+  opacity: 0;
+  animation: open-fade 0.8s var(--ease-editorial) var(--d-head) forwards;
+}
+
+body.opening .hero__eyebrow,
+body.opening .hero__hello {
+  opacity: 0;
+  animation: open-rise 0.9s var(--ease-editorial) var(--d-eyebrow) forwards;
+}
+
+body.opening .hero-letter {
+  transform: translateY(112%);
+  animation: open-letter 0.75s var(--ease-editorial) forwards;
+  animation-delay: calc(var(--d-name) + var(--i) * 40ms);
+}
+
+body.opening .hero-photo {
+  opacity: 0;
+  animation: open-photo 1.1s var(--ease-editorial) var(--d-photo) forwards;
+}
+
+body.opening .hero__call {
+  opacity: 0;
+  animation: open-rise 0.8s var(--ease-editorial) var(--d-call) forwards;
+}
+
+body.opening .hero-signature {
+  opacity: 0;
+  animation: open-fade 0.8s var(--ease-editorial) calc(var(--d-call) + 0.15s) forwards;
+}
+
+body.opening .hero-signature__stroke path {
+  stroke-dashoffset: 1;
+  animation: open-stroke 1.15s var(--ease-editorial) calc(var(--d-call) + 0.15s) forwards;
+}
+
+body.opening .hero-signature__stroke-second {
+  animation-duration: 0.8s;
+  animation-delay: calc(var(--d-call) + 0.6s);
+}
+
+body.opening .hero__lead {
+  opacity: 0;
+  animation: open-rise 0.9s var(--ease-editorial) var(--d-lead) forwards;
+}
+
+body.opening .hero__actions {
+  opacity: 0;
+  animation: open-rise 0.9s var(--ease-editorial) calc(var(--d-lead) + 0.15s) forwards;
+}
+
+body.opening .hero__sticker {
+  opacity: 0;
+  animation: open-sticker 0.9s var(--ease-editorial) var(--d-sticker) forwards;
+}
+
+body.opening .hero__note {
+  opacity: 0;
+  animation: open-fade 0.8s var(--ease-editorial) calc(var(--d-sticker) + 0.2s) forwards;
+}
+
+body.opening .hero__strip {
+  opacity: 0;
+  animation: open-fade 0.9s var(--ease-editorial) var(--d-strip) forwards;
+}
+
+.hero-line {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.hero-letter {
+  display: inline-block;
+  will-change: transform;
+}
+
+.hero-signature__stroke {
+  left: -6%;
+  width: 112%;
+  height: 0.3em;
+  bottom: -0.1em;
+}
+
+.hero-signature__stroke path {
+  fill: none;
+  stroke: var(--color-coral);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.hero-signature__stroke-main {
+  animation: none;
+}
+
+.hero-signature__stroke-second {
+  animation: none;
+}
+
+/* ---------- reveal ---------- *//* ---------- reveal ---------- */
 .reveal {
   opacity: 0;
   transform: translateY(18px);
@@ -298,6 +822,10 @@ h4 {
     display: none !important;
   }
   .marquee-track {
+    animation: none !important;
+  }
+
+  .hero__watermark {
     animation: none !important;
   }
 }

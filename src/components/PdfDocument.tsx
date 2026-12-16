@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { cn } from '../lib/utils'
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url'
 
 type PdfModule = typeof import('pdfjs-dist')
@@ -25,6 +26,8 @@ interface PdfDocumentProps {
   onPageCount?: (count: number) => void
   onRendered?: () => void
   className?: string
+  /** 'width' fills the available width, 'contain' fits both width and height. */
+  fit?: 'width' | 'contain'
 }
 
 /**
@@ -38,6 +41,7 @@ export function PdfDocument({
   onPageCount,
   onRendered,
   className,
+  fit = 'width',
 }: PdfDocumentProps) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -45,15 +49,17 @@ export function PdfDocument({
   const [document, setDocument] = useState<PdfDocumentProxy | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading')
   const [attempt, setAttempt] = useState(0)
+  const [sizeTick, setSizeTick] = useState(0)
 
   useEffect(() => {
     let cancelled = false
     let loaded: PdfDocumentProxy | null = null
-    setStatus('loading')
-    setDocument(null)
 
     getPdfJs()
       .then(async (pdfjs) => {
+        if (cancelled) return
+        setDocument(null)
+        setStatus('loading')
         const task = pdfjs.getDocument({ url })
         loaded = await task.promise
         if (cancelled) {
@@ -78,12 +84,20 @@ export function PdfDocument({
   }, [url, attempt])
 
   useEffect(() => {
+    const wrap = wrapRef.current
+    if (!wrap || typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(() => setSizeTick((value) => value + 1))
+    observer.observe(wrap)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
     if (!document) return
     let cancelled = false
-    setStatus('loading')
 
     ;(async () => {
       try {
+        if (!cancelled) setStatus('loading')
         const pdfPage = await document.getPage(page)
         if (cancelled) return
         const canvas = canvasRef.current
@@ -91,8 +105,10 @@ export function PdfDocument({
         if (!canvas || !wrap) return
 
         const base = pdfPage.getViewport({ scale: 1 })
-        const available = Math.max(wrap.clientWidth, 260)
-        const scale = (available / base.width) * zoom
+        const availableWidth = Math.max(wrap.clientWidth - 16, 220)
+        const availableHeight =
+          fit === 'contain' ? Math.max(wrap.clientHeight - 16, 220) : Number.POSITIVE_INFINITY
+        const scale = Math.min(availableWidth / base.width, availableHeight / base.height) * zoom
         const viewport = pdfPage.getViewport({ scale })
         const dpr = Math.min(window.devicePixelRatio || 1, 2.5)
 
@@ -121,11 +137,17 @@ export function PdfDocument({
       renderTaskRef.current?.cancel()
     }
  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [document, page, zoom])
+  }, [document, page, zoom, fit, sizeTick])
 
   return (
-    <div ref={wrapRef} className={className}>
-      <div className="relative mx-auto w-fit">
+    <div
+      ref={wrapRef}
+      className={cn(
+        fit === 'contain' && 'flex h-full w-full items-center justify-center',
+        className,
+      )}
+    >
+      <div className="relative mx-auto">
         <canvas ref={canvasRef} className="max-w-none bg-white shadow-2xl" />
         {status === 'loading' && (
           <div className="absolute inset-0 grid place-items-center bg-paper/80">

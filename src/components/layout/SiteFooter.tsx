@@ -28,6 +28,7 @@ export function SiteFooter() {
                 <span key={word} className={index === 1 ? 'block text-coral' : 'block'}>
                   {word}
                   {index < motto.length - 1 ? '.' : ''}
+                  {index < motto.length - 1 ? ' ' : ''}
                 </span>
               ))}
             </p>
@@ -88,7 +89,7 @@ export function SiteFooter() {
             <ul className="mt-4 space-y-2">
               <li>
                 <a
-                  href="/cv/CV_KODZO_Yayra_Gracia_FR.pdf"
+                  href="/cv/CV_KODZO_Yayra_Gracia_FR.pdf?v=20261216"
                   download
                   className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-cream hover:text-coral"
                 >
@@ -98,7 +99,7 @@ export function SiteFooter() {
               </li>
               <li>
                 <a
-                  href="/cv/CV_KODZO_Yayra_Gracia_EN.pdf"
+                  href="/cv/CV_KODZO_Yayra_Gracia_EN.pdf?v=20261216"
                   download
                   className="group inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.12em] text-cream hover:text-coral"
                 >

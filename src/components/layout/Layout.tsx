@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLanguage } from '../../context/LanguageContext'
 import { Petals } from '../Petals'
@@ -18,12 +18,49 @@ function initialPetals(): boolean {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const { pathname } = useLocation()
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const [petals, setPetals] = useState(initialPetals)
+  const openingPlayed = useRef(false)
+  const isHome = pathname === `/${lang}` || pathname === `/${lang}/`
+
+  useEffect(() => {
+    if (!isHome || openingPlayed.current) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    try {
+      if (window.sessionStorage.getItem('graa-open')) return
+    } catch {
+      /* stockage indisponible */
+    }
+    openingPlayed.current = true
+    document.body.classList.add('opening')
+    try {
+      window.sessionStorage.setItem('graa-open', '1')
+    } catch {
+      /* stockage indisponible */
+    }
+    const finish = () => document.body.classList.remove('opening')
+    const timer = window.setTimeout(finish, 4700)
+    const skip = () => {
+      window.clearTimeout(timer)
+      finish()
+    }
+    window.addEventListener('scroll', skip, { once: true, passive: true })
+    window.addEventListener('click', skip, { once: true })
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('scroll', skip)
+      window.removeEventListener('click', skip)
+      document.body.classList.remove('opening')
+    }
+  }, [isHome])
 
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
+
+  useEffect(() => {
+    document.body.classList.toggle('petals-off', !petals)
+  }, [petals])
 
   const togglePetals = useCallback(() => {
     setPetals((value) => {
@@ -33,6 +70,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       } catch {
         /* ignore storage failures */
       }
+      document.body.classList.toggle('petals-off', !next)
       return next
     })
   }, [])

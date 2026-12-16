@@ -11,7 +11,7 @@ const fr = {
     projects: 'Projets',
     journey: 'Parcours',
     commitments: 'Engagements',
-    awards: 'Distinctions',
+    awards: 'Reconnaissance',
     certifications: 'Certifications',
     press: 'Presse',
     gallery: 'Galerie',
@@ -64,6 +64,7 @@ const fr = {
     hello: 'Salut, je suis',
     callMe: 'Mais vous pouvez m’appeler',
     lead: 'Je développe des expériences utiles, je construis des projets qui comptent.',
+    alias: 'dit',
     ctaPrimary: 'Découvrir mon univers',
     ctaCv: 'Consulter mon CV',
     motto: 'Développer. Entreprendre. Inspirer.',
@@ -82,7 +83,7 @@ const fr = {
     aboutText:
       'Je suis Yayra Gracia KODZO, étudiante en développement web et mobile et fondatrice d’AgriFlash, une solution qui rapproche producteurs et acheteurs.',
     aboutText2:
-      'J’aime partir d’un besoin réel, écouter, prototyper puis construire. Entre technologie, entrepreneuriat et impact social, je cherche les projets qui rendent le quotidien un peu plus simple.',
+      'J’aime partir d’un besoin réel, écouter, tester puis construire. Entre technologie, entrepreneuriat et impact social, je cherche les projets qui rendent le quotidien un peu plus simple.',
     aboutCta: 'Découvrir mon parcours',
     projectsLabel: '02 — Projets choisis',
     projectsKicker: 'Ce que je construis',
@@ -158,6 +159,11 @@ const fr = {
         text: 'Le tutorat, l’animation de clubs et le mentorat font partie de mon parcours : ce que j’apprends, je cherche à le partager.',
       },
     ],
+    storyTitle: 'Mon histoire',
+    story1:
+      'Je m’appelle Yayra Gracia KODZO, dite Graa. Étudiante en développement web et mobile à iPNet Institute of Technology, à Lomé, j’ai rejoint l’école en 2025 et fondé AgriFlash en juin 2026.',
+    story2:
+      'Depuis, j’enchaîne les projets d’équipe — HANDOO, dont j’ai assuré la responsabilité technique après ma première année — et les initiatives qui me tiennent à cœur : EcoComfort, AcadPro, l’English Action Club et le tutorat. Ce qui me motive : transformer un problème observé en solution utile, puis apprendre au contact de ceux qui l’utilisent.',
     ctaTitle: 'Aller plus loin',
     ctaProjects: 'Voir les projets',
     ctaCv: 'Consulter le CV',
@@ -211,7 +217,7 @@ const fr = {
     photosNote: 'Les photographies s’ouvrent dans une visionneuse intégrée.',
   },
   awards: {
-    eyebrow: 'Distinctions',
+    eyebrow: 'Reconnaissance',
     title: 'Ce que le travail a produit.',
     intro: 'Chaque distinction renvoie au projet qui l’a rendue possible.',
     programsTitle: 'Programmes de sélection',
@@ -310,6 +316,8 @@ const fr = {
     loading: 'Chargement du document…',
     error: 'Impossible d’afficher ce document.',
     imageOf: 'image',
+    pdfNote: 'Le document s’ouvre dans le lecteur PDF de votre navigateur. S’il ne s’affiche pas,',
+    pdfLink: 'ouvrez-le dans un nouvel onglet',
     hint: 'Échap pour fermer · flèches pour naviguer',
   },
   footer: {
@@ -348,7 +356,7 @@ const en: UIDictionary = {
     projects: 'Projects',
     journey: 'Journey',
     commitments: 'Commitments',
-    awards: 'Awards',
+    awards: 'Recognition',
     certifications: 'Certificates',
     press: 'Press',
     gallery: 'Gallery',
@@ -401,6 +409,7 @@ const en: UIDictionary = {
     hello: 'Hi, I’m',
     callMe: 'But you can call me',
     lead: 'I build useful experiences and projects that matter.',
+    alias: 'aka',
     ctaPrimary: 'Explore my universe',
     ctaCv: 'View my résumé',
     motto: 'Develop. Build. Inspire.',
@@ -493,6 +502,11 @@ const en: UIDictionary = {
         text: 'Tutoring, running clubs and mentoring are part of my journey: what I learn, I try to share.',
       },
     ],
+    storyTitle: 'My story',
+    story1:
+      'My name is Yayra Gracia KODZO, known as Graa. A web and mobile development student at iPNet Institute of Technology in Lomé, I joined the school in 2025 and founded AgriFlash in June 2026.',
+    story2:
+      'Since then I have combined team projects — HANDOO, which I led technically after my first year — with initiatives close to my heart: EcoComfort, AcadPro, the English Action Club and tutoring. What drives me: turning an observed problem into a useful solution, then learning from the people who use it.',
     ctaTitle: 'Go further',
     ctaProjects: 'See the projects',
     ctaCv: 'View the résumé',
@@ -545,7 +559,7 @@ const en: UIDictionary = {
     photosNote: 'Photographs open in an integrated viewer.',
   },
   awards: {
-    eyebrow: 'Awards',
+    eyebrow: 'Recognition',
     title: 'What the work has earned.',
     intro: 'Every award points back to the project that made it possible.',
     programsTitle: 'Selective programs',
@@ -640,6 +654,8 @@ const en: UIDictionary = {
     loading: 'Loading the document…',
     error: 'This document could not be displayed.',
     imageOf: 'image',
+    pdfNote: 'The document opens in your browser’s PDF reader. If it does not display,',
+    pdfLink: 'open it in a new tab',
     hint: 'Escape to close · arrow keys to browse',
   },
   footer: {

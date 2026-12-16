@@ -20,7 +20,7 @@ export function CvPage() {
 
   usePageMeta(`${t.nav.cv} — Graa · Yayra Gracia KODZO`, t.meta.cv)
 
-  const pdfUrl = `/cv/CV_KODZO_Yayra_Gracia_${version.toUpperCase()}.pdf`
+  const pdfUrl = `/cv/CV_KODZO_Yayra_Gracia_${version.toUpperCase()}.pdf?v=20261216`
   const education = timeline.filter((item) => item.type === 'education')
   const programs = timeline.filter((item) => item.type === 'program').slice(0, 4)
 
@@ -69,19 +69,23 @@ export function CvPage() {
             </div>
           </div>
 
-          <div className="mt-6 border border-wine/15 bg-cream">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-wine/10 px-3 py-2">
+          <div className="mt-6 overflow-hidden border border-wine/20 bg-wine text-cream shadow-[0_30px_60px_rgba(43,7,22,0.18)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-cream/15 px-4 py-3">
+              <div className="flex items-center gap-3">
+                <span className="h-2 w-2 bg-coral" aria-hidden="true" />
+                <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-blush">CV · A4 · 1 page</p>
+              </div>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
                   onClick={() => setPage((value) => Math.max(1, value - 1))}
                   disabled={page <= 1}
                   aria-label={t.common.previous}
-                  className="grid h-8 w-8 place-items-center hover:bg-wine/5 disabled:opacity-30"
+                  className="grid h-8 w-8 place-items-center hover:bg-cream/10 disabled:opacity-30"
                 >
                   <ArrowLeft size={15} />
                 </button>
-                <span className="px-2 text-xs tabular-nums text-muted">
+                <span className="px-2 text-xs tabular-nums text-blush">
                   {t.cv.page} {page} {t.cv.of} {pageCount}
                 </span>
                 <button
@@ -89,7 +93,7 @@ export function CvPage() {
                   onClick={() => setPage((value) => Math.min(pageCount, value + 1))}
                   disabled={page >= pageCount}
                   aria-label={t.common.next}
-                  className="grid h-8 w-8 place-items-center hover:bg-wine/5 disabled:opacity-30"
+                  className="grid h-8 w-8 place-items-center hover:bg-cream/10 disabled:opacity-30"
                 >
                   <ArrowRight size={15} />
                 </button>
@@ -99,16 +103,16 @@ export function CvPage() {
                   type="button"
                   onClick={() => setZoom((value) => Math.max(0.5, +(value - 0.25).toFixed(2)))}
                   aria-label={t.common.zoomOut}
-                  className="grid h-8 w-8 place-items-center hover:bg-wine/5"
+                  className="grid h-8 w-8 place-items-center hover:bg-cream/10"
                 >
                   <Minus size={14} />
                 </button>
-                <span className="w-12 text-center text-xs tabular-nums text-muted">{Math.round(zoom * 100)}%</span>
+                <span className="w-12 text-center text-xs tabular-nums text-blush">{Math.round(zoom * 100)}%</span>
                 <button
                   type="button"
                   onClick={() => setZoom((value) => Math.min(3, +(value + 0.25).toFixed(2)))}
                   aria-label={t.common.zoomIn}
-                  className="grid h-8 w-8 place-items-center hover:bg-wine/5"
+                  className="grid h-8 w-8 place-items-center hover:bg-cream/10"
                 >
                   <Plus size={14} />
                 </button>
@@ -116,17 +120,33 @@ export function CvPage() {
                   type="button"
                   onClick={() => setZoom(1)}
                   aria-label={t.cv.fitWidth}
-                  className="grid h-8 w-8 place-items-center hover:bg-wine/5"
+                  className="grid h-8 w-8 place-items-center hover:bg-cream/10"
                 >
                   <RotateCcw size={14} />
                 </button>
               </div>
             </div>
-            <div className="viewer-scroll max-h-[78vh] overflow-auto p-3 md:p-6">
-              <PdfDocument url={pdfUrl} page={page} zoom={zoom} onPageCount={setPageCount} />
+            <div className="viewer-scroll relative h-[78vh] overflow-auto bg-[radial-gradient(80%_60%_at_50%_15%,rgba(239,111,135,0.14),transparent_70%)] p-4 md:p-10">
+              <PdfDocument
+                url={pdfUrl}
+                page={page}
+                zoom={zoom}
+                fit="width"
+                onPageCount={setPageCount}
+                className="w-full"
+              />
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-t border-cream/15 px-4 py-2.5">
+              <p className="text-[10px] uppercase tracking-[0.14em] text-blush/70">{t.cv.note}</p>
+              <a
+                href={pdfUrl}
+                download
+                className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-coral hover:text-cream"
+              >
+                <Download size={12} /> {t.cv.download}
+              </a>
             </div>
           </div>
-          <p className="mt-3 text-[11px] uppercase tracking-[0.12em] text-muted">{t.cv.note}</p>
 
           <div className="mt-16 grid gap-12 border-t border-wine/15 pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
             <div className="space-y-10">

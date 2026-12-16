@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
@@ -5,14 +6,8 @@ import { useViewer } from '../context/LightboxContext'
 import type { Award, Certification, GalleryPhoto, TimelineItem } from '../lib/types'
 import { pick } from '../lib/i18n'
 import { hrefFor } from '../lib/routes'
+import { ACCENT } from '../lib/accents'
 import { cn } from '../lib/utils'
-
-export const ACCENT: Record<string, { light: string; dark: string }> = {
-  wine: { light: '#f5d5d9', dark: '#4f102a' },
-  sage: { light: '#e2ebdb', dark: '#455947' },
-  gold: { light: '#eedcbd', dark: '#70401f' },
-  coral: { light: '#f9cbd4', dark: '#8c284c' },
-}
 
 /* -------------------------------------------------------------- projects */
 
@@ -34,7 +29,7 @@ export function ProjectCard({
     return (
       <Link
         to={hrefFor(lang, 'project', { slug: project.slug })}
-        className={cn('group block border border-wine/15 bg-paper transition-colors hover:border-coral', className)}
+        className={cn('group block min-w-0 border border-wine/15 bg-paper transition-colors hover:border-coral', className)}
       >
         <div className="image-zoom relative aspect-[16/9] overflow-hidden">
           {project.cover ? (
@@ -75,7 +70,7 @@ export function ProjectCard({
     return (
       <Link
         to={hrefFor(lang, 'project', { slug: project.slug })}
-        className={cn('group block overflow-hidden border border-wine/20 bg-wine text-cream', className)}
+        className={cn('group block min-w-0 overflow-hidden border border-wine/20 bg-wine text-cream', className)}
       >
         <div className="image-zoom relative aspect-[16/10] overflow-hidden">
           {project.cover ? (
@@ -130,7 +125,7 @@ export function ProjectCard({
     <Link
       to={hrefFor(lang, 'project', { slug: project.slug })}
       className={cn(
-        'group flex h-full flex-col border border-wine/15 bg-paper p-6 transition-colors duration-300 hover:border-coral',
+        'group flex h-full min-w-0 flex-col border border-wine/15 bg-paper p-6 transition-colors duration-300 hover:border-coral',
         className,
       )}
     >
@@ -223,6 +218,7 @@ export function CertificationCard({
 }) {
   const { lang } = useLanguage()
   const { open } = useViewer()
+  const [failed, setFailed] = useState(false)
 
   const openViewer = () =>
     open(
@@ -244,28 +240,41 @@ export function CertificationCard({
       className="group flex h-full flex-col border border-wine/15 bg-paper p-3 text-left transition-colors duration-300 hover:border-coral"
       aria-label={`${pick(certification.title, lang)} — ouvrir`}
     >
-      <div
-        className="relative flex items-center justify-center overflow-hidden bg-cream"
-        style={{ aspectRatio: String(certification.ratio) }}
-      >
-        <img
-          src={certification.preview}
-          alt={pick(certification.title, lang)}
-          loading="lazy"
-          width={600}
-          height={Math.round(600 / certification.ratio)}
-          className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-        <span className="absolute right-2 top-2 bg-wine px-2 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-cream">
-          {certification.isPdf ? 'PDF' : 'IMG'}
-        </span>
+      <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden bg-cream">
+        {failed ? (
+          <div className="flex flex-col items-center gap-2 px-4 text-center">
+            <span className="font-display text-3xl font-extrabold text-coral">✽</span>
+            <p className="font-display text-sm font-bold leading-snug text-wine">
+              {pick(certification.title, lang)}
+            </p>
+            <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted">
+              {certification.isPdf ? 'PDF' : 'IMG'}
+            </span>
+          </div>
+        ) : (
+          <img
+            src={certification.preview}
+            alt={pick(certification.title, lang)}
+            loading="lazy"
+            width={600}
+            height={450}
+            onError={() => setFailed(true)}
+            className="h-full w-full object-contain p-2 transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        )}
+        {!failed && (
+          <span className="absolute right-2 top-2 bg-wine px-2 py-1 text-[8px] font-bold uppercase tracking-[0.14em] text-cream">
+            {certification.isPdf ? 'PDF' : 'IMG'}
+          </span>
+        )}
       </div>
       <div className="flex flex-1 flex-col px-1 pb-1 pt-3">
         <p className="font-display text-[13px] font-bold leading-snug text-wine">
           {pick(certification.title, lang)}
         </p>
         <p className="mt-1 text-[11px] leading-snug text-muted">
-          {pick(certification.org, lang)} · {pick(certification.date, lang)}
+          {pick(certification.org, lang)}
+          {pick(certification.date, lang) ? ` · ${pick(certification.date, lang)}` : ''}
         </p>
         <p className="mt-auto pt-3 text-[9px] font-bold uppercase tracking-[0.14em] text-coral">
           {pick(certification.type, lang)}
@@ -335,9 +344,9 @@ export function TimelineRow({ item }: { item: TimelineItem }) {
   const type = typeLabels[item.type]
 
   return (
-    <article className="grid gap-2 border-t border-wine/15 py-5 sm:grid-cols-[112px_1fr] sm:gap-6">
+    <article className="grid gap-2 border-t border-wine/15 py-5 sm:grid-cols-[150px_1fr] sm:gap-6">
       <div>
-        <p className="font-display text-xs font-extrabold uppercase tracking-[0.12em] text-coral">
+        <p className="font-display text-[11px] font-extrabold uppercase leading-snug tracking-[0.1em] text-coral">
           {pick(item.date, lang)}
         </p>
         <p className="mt-1 text-[10px] uppercase tracking-[0.14em] text-muted">{item.year}</p>

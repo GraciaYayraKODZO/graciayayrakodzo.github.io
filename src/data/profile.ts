@@ -41,8 +41,8 @@ export const profile = {
       id: 'entre',
       title: l('Entrepreneuriat & innovation', 'Entrepreneurship & innovation'),
       text: l(
-        'De l’idée au prototype, puis au terrain : AgriFlash et EcoComfort sont nés comme ça.',
-        'From idea to prototype, then to the field: that is how AgriFlash and EcoComfort were born.',
+        'De l’idée au terrain : AgriFlash et EcoComfort sont nés comme ça.',
+        'From idea to the field: that is how AgriFlash and EcoComfort were born.',
       ),
     },
     {
@@ -112,5 +112,6 @@ export const profile = {
     l('Psychologie et comportements humains', 'Psychology and human behaviour'),
     l('Musique et chant', 'Music and singing'),
     l('Voyages et découverte', 'Travel and discovery'),
+    l('Pétanque', 'Pétanque'),
   ],
 }

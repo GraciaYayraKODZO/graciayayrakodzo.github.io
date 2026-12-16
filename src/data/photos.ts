@@ -98,7 +98,7 @@ export const galleryPhotos: GalleryPhoto[] = [
     id: 'atelier-tableau',
     src: '/photos/atelier-tableau.jpg',
     alt: l('Gracia écrit le parcours utilisateur d’AgriFlash au tableau', 'Gracia maps the AgriFlash user journey on a whiteboard'),
-    caption: l('Module UX/UI · NanaTech, 3 octobre 2026', 'UX/UI module · NanaTech, October 3, 2026'),
+    caption: l('Atelier parcours utilisateurs · AgriFlash', 'User-journey workshop · AgriFlash'),
     group: 'agriflash',
     ratio: 0.6667,
   },

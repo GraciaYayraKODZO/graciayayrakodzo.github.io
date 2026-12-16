@@ -1,9 +1,9 @@
 # Graa — Portfolio de Yayra Gracia KODZO
 
-Site portfolio bilingue (français / anglais), multipage, construit avec **Vite + React 19 + TypeScript + Tailwind CSS v4**.
-Direction artistique : éditorial premium, bordeaux / ivoire, angles nets, textures discrètes, pétales animés désactivables.
+Site portfolio bilingue (français / anglais), multipage, **Vite + React 19 + TypeScript + Tailwind CSS 4**.
+Direction artistique : éditorial premium, bordeaux / ivoire / blush / or, angles nets, textures discrètes, pétales animés désactivables.
 
-> Signature : « Développer. Entreprendre. Inspirer. » / “Develop. Build. Inspire.”
+> « Développer. Entreprendre. Inspirer. » / “Develop. Build. Inspire.”
 
 ---
 
@@ -12,52 +12,58 @@ Direction artistique : éditorial premium, bordeaux / ivoire, angles nets, textu
 ```bash
 npm install
 npm run dev       # http://localhost:5173
-npm run build     # build de production dans dist/
+npm run lint      # ESLint (0 erreur attendue)
+npm run build     # tsc -b && vite build && node scripts/postbuild.mjs
 npm run preview   # sert dist/ en local
 ```
 
-Node.js 20+ recommandé (le projet a été buildé avec Node 22).
+Node.js 20+ recommandé (build vérifié avec Node 22). `npm install --ignore-scripts` n'est **pas nécessaire** : aucune dépendance ne requiert de script d'installation pour le navigateur. Il peut être utilisé en CI comme durcissement, sans impact sur le build.
 
 ## 2. Structure
 
 ```
 .
-├── index.html                  # <head>, SEO, Open Graph
+├── index.html                  # <head>, SEO, Open Graph, JSON-LD, noscript
+├── vite.config.ts              # Vite + React + Tailwind uniquement
+├── vercel.json                 # build Vite + rewrite SPA
 ├── public/
-│   ├── photos/                 # photographsies (portrait, prix, ateliers…)
-│   ├── certifications/         # PDF + images des certificats
-│   │   └── previews/           # vignettes JPG générées depuis les PDF
+│   ├── photos/                 # photographies
+│   ├── certifications/         # PDF + images (+ previews/)
 │   ├── cv/                     # CV_KODZO_Yayra_Gracia_FR.pdf / _EN.pdf
-│   ├── logos/                  # logo AgriFlash
-│   ├── og-image.jpg            # aperçu de partage (1200×630)
-│   └── favicon.svg
+│   ├── logos/
+│   ├── favicon.svg
+│   ├── og-image.jpg            # 1200×630, aperçus LinkedIn/WhatsApp
+│   ├── robots.txt
+│   └── sitemap.xml
+├── scripts/postbuild.mjs       # duplique index.html en 404.html (GitHub Pages)
 ├── src/
 │   ├── App.tsx                 # routes FR/EN + garde de langue
 │   ├── index.css               # design system, animations, accessibilité
-│   ├── i18n/ui.ts              # TOUTES les chaînes d'interface (fr + en)
-│   ├── lib/                    # types, i18n, routes, utilitaires
+│   ├── i18n/ui.ts              # toutes les chaînes d'interface (fr + en)
+│   ├── lib/                    # types, i18n, routes, accents, utilitaires
 │   ├── context/                # LanguageContext, LightboxContext
-│   ├── data/                   # CONTENU ÉDITABLE (voir §4)
-│   │   ├── profile.ts          # identité, compétences, langues, centres d'intérêt
+│   ├── data/                   # CONTENU ÉDITABLE
+│   │   ├── profile.ts          # identité, compétences, langues, intérêts
 │   │   ├── projects.ts         # AgriFlash, HANDOO, EcoComfort, AcadPro
 │   │   ├── timeline.ts         # parcours 2022 → 2026
 │   │   ├── awards.ts           # distinctions + programmes sélectifs
-│   │   ├── certifications.ts   # galerie de certificats (16 pièces)
+│   │   ├── certifications.ts   # galerie (16 pièces)
 │   │   ├── engagements.ts      # MoNaJeL, English Action Club, SHIFT…
 │   │   ├── press.ts            # presse & mentions
 │   │   └── photos.ts           # galerie photo
-│   ├── components/             # layout, header, footer, cartes, visionneuse…
+│   ├── components/             # layout, header, footer, cartes, visionneuse
 │   │   ├── Lightbox.tsx        # visionneuse intégrée (images + PDF)
 │   │   └── PdfDocument.tsx     # rendu PDF.js (pages + zoom)
-│   ├── hooks/usePageMeta.ts    # <title> + meta description par page
-│   └── pages/                  # 13 pages (accueil, à propos, projets…)
+│   ├── hooks/usePageMeta.ts    # <title> + meta par page
+│   └── pages/                  # 13 pages
 ├── docs/
-│   ├── CONTENU.md              # inventaire des contenus et décisions éditoriales
-│   └── TESTS.md                # tests réalisés et limites
+│   ├── CONTENU.md              # inventaire des contenus et arbitrages
+│   ├── TESTS.md                # tests et limites
+│   └── RAPPORT.md              # sécurité, corrections, fichiers modifiés
 └── README.md
 ```
 
-## 3. Routes (bilingues, mêmes pages)
+## 3. Routes
 
 | Page | FR | EN |
 |---|---|---|
@@ -73,49 +79,52 @@ Node.js 20+ recommandé (le projet a été buildé avec Node 22).
 | Galerie | `/fr/galerie` | `/en/gallery` |
 | CV | `/fr/cv` | `/en/resume` |
 | Contact | `/fr/contact` | `/en/contact` |
-| 404 | toute URL inconnue sous `/fr` ou `/en` | idem |
 
-Le changement de langue **conserve la page consultée** (`src/lib/routes.ts → alternatePath`), y compris les études de cas.
+Le changement de langue conserve la page consultée (`src/lib/routes.ts → alternatePath`), y compris les études de cas.
 
-## 4. Ajouter / modifier du contenu
+## 4. Hébergement et routage
 
-Tout le contenu est dans `src/data/`, chaque texte est un objet `{ fr, en }` (helper `l('FR', 'EN')`).
+Le projet peut être servi par **Vercel** ou **GitHub Pages** ; les deux configurations sont livrées :
 
-**Un projet** — `src/data/projects.ts` : ajouter un objet `Project` (slug, rôle, période, problème, solution, contributions, étapes, technologies, résultats, citations, galerie, liens). Les rubriques facultatives ne s'affichent que si elles sont renseignées : ne rien inventer.
+- **Vercel** : `vercel.json` lance `npm run build`, sert `dist/` et réécrit toutes les routes vers `index.html` (`rewrites`). L'accès direct et le rechargement de `/fr/projets/agriflash` fonctionnent.
+- **GitHub Pages** : `scripts/postbuild.mjs` copie `dist/index.html` en `dist/404.html`. GitHub Pages sert alors l'application sur les URL inconnues, et le routeur React affiche la bonne page. Publier le contenu de `dist/` à la racine du dépôt `graciayayrakodzo.github.io` (ou via une action GitHub Pages avec `dist/` comme dossier de publication).
+- Aucun rewrite n'est nécessaire pour les fichiers de `public/` (images, PDF, favicon) : ils sont servis tels quels.
 
-**Une certification** — `src/data/certifications.ts` :
-1. déposer le fichier dans `public/certifications/` ;
-2. pour un PDF, générer une vignette dans `public/certifications/previews/` ;
-3. ajouter l'entrée avec `ratio = largeur / hauteur` (les proportions d'origine sont conservées).
+`robots.txt` et `sitemap.xml` pointent vers `https://graciayayrakodzo.github.io` ; à adapter si le domaine change.
 
-**Un prix / une étape / une photo** — `awards.ts`, `timeline.ts`, `photos.ts` (même principe).
+## 5. Sécurité et vie privée
 
-**Remplacer un CV** — écraser `public/cv/CV_KODZO_Yayra_Gracia_FR.pdf` et `_EN.pdf` en conservant exactement ces noms. La visionneuse et les liens de téléchargement continuent de fonctionner.
+- **Aucun traqueur** : ni rrweb, ni script d'enregistrement, ni appel à `designarena.ai`, ni `data-source-loc` en production.
+- Aucun cookie, aucun stockage autre que deux préférences locales (`graa-language`, `graa-petals`).
+- Liens externes : `target="_blank"` + `rel="noopener noreferrer"`.
+- Aucune donnée personnelle collectée ; le formulaire de contact est un simple lien `mailto:` (pas de backend).
+- PDF et images servis depuis le même domaine.
 
-**Remplacer une photo** — même nom de fichier dans `public/photos/`, ou mettre à jour le chemin dans les données. Les images sont chargées en `loading="lazy"` hors hero.
+## 6. Contenu
 
-## 5. Design system
+Tout le contenu est dans `src/data/`, chaque texte est un objet `{ fr, en }` (helper `l('FR', 'EN')`). Voir `docs/CONTENU.md` pour l'inventaire, les arbitrages et les points à confirmer.
 
-- **Couleurs** (`src/index.css`) : wine `#4F102A`, wine-700 `#6D1838`, oxblood `#5B1513`, coral `#EF6F87`, blush `#F5D5D9`, cream `#F6EFE8`, paper `#FBF7F3`, sage `#C4D4BC`, gold `#D6A45D`, ink `#241019`.
-- **Typographies** (auto-hébergées via Fontsource) : **Syne Variable** (titres), **DM Sans Variable** (texte), **Instrument Serif** (citations).
-- **Formes** : angles droits ou 2 px, filets fins, ombres portées « print », grain de papier très léger.
-- **Mouvement** : révélations au défilement, transition de page, zoom d'images, pétales (18, SVG, désactivables depuis l'en-tête). `prefers-reduced-motion` désactive tout.
+- **Projet** : `src/data/projects.ts` (les rubriques facultatives ne s'affichent que si elles sont renseignées).
+- **Certification** : `src/data/certifications.ts` + fichier dans `public/certifications/` (+ vignette dans `previews/`), avec `ratio = largeur / hauteur`.
+- **CV** : remplacer `public/cv/CV_KODZO_Yayra_Gracia_FR.pdf` et `_EN.pdf` en conservant ces noms.
 
-## 6. Accessibilité et performance
+## 7. Design system
 
-- Lien « Aller au contenu », focus visible, libellés ARIA, navigation clavier de la visionneuse (Échap, flèches, +/−), piège de focus et restitution du focus.
-- Contraste vérifié sur les combinaisons principales (vin/ivoire, corail/vin, texte/ivoire).
-- PDF.js chargé **à la demande** (`import()`), worker séparé ; images lazy ; polices variables en `woff2`.
-- Aucun cookie, aucun traceur, aucune police tierce au runtime.
+- **Couleurs** : wine `#4F102A`, wine-700 `#6D1838`, oxblood `#5B1513`, coral `#EF6F87`, blush `#F5D5D9`, cream `#F6EFE8`, paper `#FBF7F3`, sage `#C4D4BC`, gold `#D6A45D`, ink `#241019`.
+- **Typographies** (auto-hébergées via Fontsource) : **Syne Variable** (titres), **DM Sans Variable** (texte), **Instrument Serif** (citations et signature « Graa »).
+- **Mouvement** : révélations, marquee, zooms, pétales ; `prefers-reduced-motion` désactive tout.
 
-## 7. Déploiement
+## 8. Performance
 
-Build statique (`dist/`). Sur Vercel, le rewrite SPA est déjà géré par le framework Vite ; sur GitHub Pages / Netlify, ajouter une réécriture vers `index.html` pour les routes directes (`/fr/projets/agriflash`).
+- PDF.js chargé **à la demande** (`import()`), worker séparé ; le bundle principal ne contient pas PDF.js.
+- Images : `loading="lazy"` hors hero, `decoding="async"`, dimensions déclarées, portrait du hero préchargé (`fetchpriority="high"`).
+- Polices variables en `woff2`, seuls les sous-ensembles nécessaires sont téléchargés par le navigateur.
+- `framer-motion` et les fichiers inutilisés (`App.css`, `assets/react.svg`, `public/vite.svg`, `.vite-source-tags.js`) ont été retirés.
 
-## 8. Tests et limites
+## 9. Accessibilité
 
-Voir `docs/TESTS.md` : tests réalisés (build, navigation, changement de langue, visionneuses, responsive, console) et limites honnêtement constatées (lien LinkedIn réservé aux navigateurs, PDF vérifié sous Chromium, certificat AfCFTA sans date visible, etc.).
+Lien d'évitement, focus visible, libellés ARIA, navigation clavier de la visionneuse (Échap, flèches, +/−), piège de focus et restitution, `aria-pressed`/`aria-expanded`/`aria-current`, respect de `prefers-reduced-motion`.
 
-## 9. Crédits
+## 10. Tests
 
-Contenus et photographies : Yayra Gracia KODZO. Icônes : Lucide. Polices : Syne, DM Sans, Instrument Serif (SIL Open Font License). PDF.js (Apache-2.0).
+Voir `docs/TESTS.md` (tests réalisés) et `docs/RAPPORT.md` (sécurité, fichiers modifiés, points non testés).

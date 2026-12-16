@@ -6,7 +6,7 @@ import { getProject, projects, type Project } from '../data/projects'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { pick } from '../lib/i18n'
 import { hrefFor } from '../lib/routes'
-import { ACCENT } from '../components/cards'
+import { ACCENT } from '../lib/accents'
 import { Reveal } from '../components/ui'
 import { NotFoundPage } from './NotFoundPage'
 

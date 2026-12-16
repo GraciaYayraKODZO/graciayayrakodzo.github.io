@@ -41,7 +41,7 @@ export interface Project {
   cover?: string
   coverAlt?: Localized
   logo?: string
-  accent: 'wine' | 'sage' | 'gold' | 'coral'
+  accent: 'wine' | 'sage' | 'gold' | 'coral' | 'forest'
   featured?: boolean
   tags: string[]
   facts: ProjectFact[]
@@ -68,10 +68,10 @@ export const projects: Project[] = [
     name: 'AgriFlash',
     category: l('AgriTech', 'AgriTech'),
     role: l('Fondatrice & développeuse principale', 'Founder & lead developer'),
-    period: l('2023 — aujourd’hui', '2023 — present'),
+    period: l('Juin 2026 — aujourd’hui', 'June 2026 — present'),
     status: l(
-      'Plateforme en ligne, en développement et en validation commerciale',
-      'Live platform, in development and commercial validation',
+      'MVP en ligne, à la recherche d’utilisateurs',
+      'MVP live, looking for users',
     ),
     tagline: l(
       'Relier producteurs et acheteurs pour mieux valoriser les récoltes.',
@@ -84,19 +84,19 @@ export const projects: Project[] = [
     cover: '/photos/pitch-agriflash.jpg',
     coverAlt: l('Gracia présente AgriFlash au micro', 'Gracia presents AgriFlash at the microphone'),
     logo: '/logos/agriflash-logo.png',
-    accent: 'wine',
+    accent: 'forest',
     featured: true,
     tags: ['React', 'Node.js', 'PostgreSQL', 'PWA'],
     facts: [
       { label: l('Mon rôle', 'My role'), value: l('Fondatrice, développeuse principale', 'Founder, lead developer') },
-      { label: l('Période', 'Period'), value: l('2023 — aujourd’hui', '2023 — present') },
+      { label: l('Période', 'Period'), value: l('Juin 2026 — aujourd’hui', 'June 2026 — present') },
       {
         label: l('Cadre', 'Context'),
-        value: l('TCC Hack & Defend, Startup Loop, NanaTech', 'TCC Hack & Defend, Startup Loop, NanaTech'),
+        value: l('TCC Hack & Defend, Startup Loop', 'TCC Hack & Defend, Startup Loop'),
       },
       {
         label: l('Statut', 'Status'),
-        value: l('Plateforme en ligne, en développement', 'Live platform, in development'),
+        value: l('MVP en ligne, recherche d’utilisateurs', 'MVP live, looking for users'),
       },
       {
         label: l('Technologies', 'Technologies'),
@@ -122,18 +122,21 @@ export const projects: Project[] = [
       ),
     ],
     roleDetail: l(
-      'Fondatrice et développeuse principale. Recherche terrain, conception, développement, pitch, réseaux sociaux et modèle économique.',
-      'Founder and lead developer. Field research, design, development, pitching, social media and business model.',
+      'Fondatrice et développeuse principale. J’ai conçu puis construit le MVP sur mon ordinateur (React, Node.js, Express, PostgreSQL) ; il est en ligne et je cherche des utilisateurs.',
+      'Founder and lead developer. I designed and built the MVP on my own computer (React, Node.js, Express, PostgreSQL); it is live and I am looking for users.',
     ),
     contributions: [
-      l('Recherche terrain et écoute des producteurs', 'Field research and listening to producers'),
-      l('Conception des parcours utilisateurs', 'Designing user journeys'),
-      l('Développement du prototype, puis du MVP', 'Developing the prototype, then the MVP'),
-      l('Pitch et présentations publiques', 'Pitching and public presentations'),
-      l('Réseaux sociaux et modèle économique', 'Social media and business model'),
+      l('Conception des parcours utilisateurs et du MVP', 'Designing user journeys and the MVP'),
       l(
-        'Justine (équipe NanaTech) a réalisé plus de trois entretiens téléphoniques de terrain avec des producteurs.',
-        'Justine (NanaTech team) conducted more than three field phone interviews with producers.',
+        'Développement du MVP sur mon ordinateur : React, Node.js, Express, PostgreSQL',
+        'Building the MVP on my own computer: React, Node.js, Express, PostgreSQL',
+      ),
+      l('Authentification, publication de surplus et de besoins, PWA', 'Authentication, surplus and need posting, PWA'),
+      l('Pitch, présentations publiques, réseaux sociaux et modèle économique', 'Pitching, public presentations, social media and business model'),
+      l('Recherche terrain et écoute des producteurs', 'Field research and listening to producers'),
+      l(
+        'Justine (équipe du camp) a réalisé plus de trois entretiens téléphoniques de terrain avec des producteurs.',
+        'Justine (camp team) conducted more than three field phone interviews with producers.',
       ),
     ],
     features: [
@@ -147,27 +150,26 @@ export const projects: Project[] = [
     ],
     steps: [
       {
-        date: l('2023', '2023'),
+        date: l('Juin 2026', 'June 2026'),
         text: l(
-          'Au CDEJ Béthel, je vois des tomates, piments et salades se perdre faute d’acheteurs.',
-          'At CDEJ Béthel, I watch tomatoes, peppers and lettuce go to waste for lack of buyers.',
+          'Naissance d’AgriFlash : relier les petits producteurs et les acheteurs pour réduire les pertes après récolte. Je conçois puis construis le MVP sur mon ordinateur.',
+          'AgriFlash is born: connecting smallholder farmers and buyers to reduce post-harvest losses. I design and build the MVP on my own computer.',
+        ),
+      },
+      {
+        date: l('Juin — juillet 2026', 'June — July 2026'),
+        text: l(
+          'Prototype web puis MVP fonctionnel (React, Node.js, Express, PostgreSQL).',
+          'MVP fonctionnel (React, Node.js, Express, PostgreSQL).',
         ),
       },
       {
         date: l('4 juillet 2026', 'July 4, 2026'),
-        text: l('1er prix au TCC Hack & Defend avec un prototype web.', '1st prize at TCC Hack & Defend with a web prototype.'),
+        text: l('1er prix au TCC Hack & Defend avec le MVP.', '1st prize at TCC Hack & Defend with the MVP.'),
       },
       {
         date: l('Août — octobre 2026', 'August — October 2026'),
         text: l('Programme Startup Loop · Innov’Up.', 'Startup Loop · Innov’Up programme.'),
-      },
-      {
-        date: l('Septembre 2026', 'September 2026'),
-        text: l('Sélection NanaTech, construction du MVP.', 'Selected for NanaTech, building the MVP.'),
-      },
-      {
-        date: l('3 octobre 2026', 'October 3, 2026'),
-        text: l('Module UX/UI NanaTech : parcours utilisateurs et architecture.', 'NanaTech UX/UI module: user journeys and architecture.'),
       },
     ],
     tech: [
@@ -180,7 +182,6 @@ export const projects: Project[] = [
     ],
     results: [
       l('1er prix au TCC Hack & Defend 2026 : 100 000 FCFA et accès à RodiumAI.', '1st prize at TCC Hack & Defend 2026: 100,000 FCFA and RodiumAI access.'),
-      l('Sélectionnée pour NanaTech 2026 (Djanta Tech Hub, soutien de la GIZ).', 'Selected for NanaTech 2026 (Djanta Tech Hub, supported by GIZ).'),
       l('Startup Loop · Innov’Up 2026 : accompagnement de six mois.', 'Startup Loop · Innov’Up 2026: six months of support.'),
       l('Plateforme accessible sur agriflash-tg.com.', 'Platform available at agriflash-tg.com.'),
     ],
@@ -234,10 +235,7 @@ export const projects: Project[] = [
       },
       {
         src: '/photos/atelier-tableau.jpg',
-        caption: l(
-          'Module UX/UI : parcours utilisateurs et architecture · NanaTech, 3 octobre 2026',
-          'UX/UI module: user journeys and architecture · NanaTech, October 3, 2026',
-        ),
+        caption: l('Atelier parcours utilisateurs · AgriFlash', 'User-journey workshop · AgriFlash'),
         alt: l('Gracia écrit le parcours utilisateur d’AgriFlash au tableau', 'Gracia maps the AgriFlash user journey on a whiteboard'),
       },
     ],
@@ -249,7 +247,7 @@ export const projects: Project[] = [
     name: 'HANDOO',
     category: l('Services', 'Services'),
     role: l('Responsable technique', 'Technical lead'),
-    period: l('2025 — 2026', '2025 — 2026'),
+    period: l('2026', '2026'),
     status: l('Conception terminée, développement en cours', 'Design complete, development in progress'),
     tagline: l(
       'Rapprocher clients et artisans locaux grâce au mobile.',
@@ -259,14 +257,14 @@ export const projects: Project[] = [
       'Une application mobile pour trouver rapidement un artisan qualifié près de chez soi : plombier, électricien, menuisier…',
       'A mobile app to quickly find a qualified artisan nearby: plumber, electrician, carpenter…',
     ),
-    accent: 'sage',
+    accent: 'wine',
     tags: ['Flutter', 'Dart', 'Firebase', 'NestJS'],
     facts: [
       { label: l('Mon rôle', 'My role'), value: l('Responsable technique', 'Technical lead') },
-      { label: l('Période', 'Period'), value: l('2025 — 2026', '2025 — 2026') },
+      { label: l('Période', 'Period'), value: l('2026 — aujourd’hui', '2026 — present') },
       {
         label: l('Cadre', 'Context'),
-        value: l('Projet PPE, iPNet Institute of Technology', 'Team project, iPNet Institute of Technology'),
+        value: l('Projet professionnel étudiant (PPE), iPNet', 'Student professional project (PPE), iPNet'),
       },
       {
         label: l('Statut', 'Status'),
@@ -288,8 +286,8 @@ export const projects: Project[] = [
       ),
     ],
     roleDetail: l(
-      'Responsable technique d’une équipe de trois étudiants, sous l’encadrement de M. Dodji EDOU : coordination technique, architecture de l’application et modélisation UML/Merise.',
-      'Technical lead of a three-student team, supervised by Mr. Dodji EDOU: technical coordination, app architecture and UML/Merise modelling.',
+      'Responsable technique d’une équipe de trois étudiants, sous l’encadrement de M. Dodji EDOU. Projet démarré après ma première année à iPNet : coordination technique, architecture de l’application et modélisation UML/Merise.',
+      'Technical lead of a three-student team, supervised by Mr. Dodji EDOU. The project started after my first year at iPNet: technical coordination, app architecture and UML/Merise modelling.',
     ),
     contributions: [
       l('Coordination technique de l’équipe', 'Technical coordination of the team'),
@@ -308,22 +306,22 @@ export const projects: Project[] = [
     slug: 'ecocomfort',
     index: '03',
     name: 'EcoComfort',
-    category: l('Santé', 'Health'),
-    role: l('Fondatrice & coordination', 'Founder & coordination'),
+    category: l('Entrepreneuriat social', 'Social entrepreneurship'),
+    role: l('Fondatrice & coordinatrice', 'Founder & coordinator'),
     period: l('2026 — aujourd’hui', '2026 — present'),
-    status: l('Prototypes, recherche de financement', 'Prototypes, seeking funding'),
+    status: l('En production, premières ventes', 'In production, first sales'),
     tagline: l(
-      'Des protections hygiéniques lavables pensées avec des matériaux réutilisés.',
-      'Reusable sanitary pads designed with repurposed materials.',
+      'Des serviettes hygiéniques lavables et réutilisables, pour que plus de filles et de femmes aient accès à une protection abordable, sûre et durable.',
+      'Washable, reusable sanitary pads so that more girls and women can access affordable, safe and sustainable protection.',
     ),
     summary: l(
-      'Des serviettes hygiéniques lavables, fabriquées localement à partir de matériaux recyclés, pour lutter contre la précarité menstruelle.',
-      'Washable sanitary pads, made locally from recycled materials, to fight period poverty.',
+      'Une entreprise sociale qui produit des serviettes hygiéniques lavables et réutilisables.',
+      'A social enterprise producing washable, reusable sanitary pads.',
     ),
     accent: 'gold',
-    tags: ['Entrepreneuriat social', 'Prototypes', 'Matériaux recyclés'],
+    tags: ['Entrepreneuriat social', 'Santé menstruelle', 'Ventes'],
     facts: [
-      { label: l('Mon rôle', 'My role'), value: l('Fondatrice, coordination', 'Founder, coordination') },
+      { label: l('Mon rôle', 'My role'), value: l('Fondatrice, coordinatrice', 'Founder, coordinator') },
       { label: l('Période', 'Period'), value: l('2026 — aujourd’hui', '2026 — present') },
       {
         label: l('Cadre', 'Context'),
@@ -331,39 +329,51 @@ export const projects: Project[] = [
       },
       {
         label: l('Statut', 'Status'),
-        value: l('Prototypes, recherche de financement', 'Prototypes, seeking funding'),
+        value: l('En production, premières ventes', 'In production, first sales'),
       },
     ],
     problem: l(
-      'Au Togo, beaucoup de jeunes filles et de femmes, surtout élèves et étudiantes à revenus limités, n’ont pas un accès régulier à des protections hygiéniques abordables, sûres et écologiques. Les serviettes jetables coûtent cher chaque mois et polluent.',
-      'In Togo, many girls and women, especially low-income students, lack regular access to affordable, safe and eco-friendly sanitary products. Disposable pads are a heavy monthly cost and a source of plastic pollution.',
+      'Au Togo, beaucoup de jeunes filles et de femmes, surtout élèves et étudiantes, n’ont pas de revenus réguliers pour acheter des protections hygiéniques abordables et sûres. Les serviettes jetables coûtent cher chaque mois et polluent.',
+      'In Togo, many girls and women, especially students, have no regular income to buy affordable, safe sanitary protection. Disposable pads are a heavy monthly cost and pollute.',
     ),
     solution: [
-      l(
-        'Une serviette lavable en trois couches : imperméable (sachets plastiques recyclés et désinfectés), absorbante (chutes de tissu de tailleurs locaux), douce (coton).',
-        'A three-layer washable pad: waterproof (recycled, disinfected plastic bags), absorbent (fabric offcuts from local tailors), soft (cotton).',
-      ),
-      l('Un kit complet : plusieurs serviettes, une pochette, un guide d’utilisation.', 'A complete kit: several pads, a pouch and a user guide.'),
-      l('Des conseils sur l’hygiène et la santé menstruelle.', 'Guidance on menstrual hygiene and health.'),
+      l('Une serviette lavable et réutilisable, confortable.', 'A washable, reusable pad, comfortable to wear.'),
+      l('Vendue en paquets, avec un emballage écologique.', 'Sold in packs, with eco-friendly packaging.'),
+      l('Des conseils sur l’hygiène et la santé menstruelle.', 'Guidance on hygiene and menstrual health.'),
     ],
     roleDetail: l(
-      'Fondatrice. J’ai coordonné une première équipe de six personnes : conception du produit, approvisionnement, communication et supervision de l’atelier. Une nouvelle équipe se constitue.',
-      'Founder. I led a six-person team across product design, sourcing, communications and workshop supervision. A new team is now forming.',
+      'Fondatrice et coordinatrice. EcoComfort a son siège au centre Compassion, où je travaille avec les jeunes.',
+      'Founder and coordinator. EcoComfort is based at the Compassion centre, where I work with young people.',
     ),
-    contributions: [
-      l('Conception du produit', 'Product design'),
-      l('Approvisionnement en matériaux', 'Sourcing materials'),
-      l('Communication', 'Communications'),
-      l('Supervision de l’atelier', 'Workshop supervision'),
-    ],
     results: [
-      l('Cinq prototypes fonctionnels réalisés avec des moyens limités.', 'Five working prototypes built with limited means.'),
+      l('Les 30 paquets du premier lot ont tous été vendus (octobre 2026).', 'All 30 packs of the first batch were sold (October 2026).'),
+      l('Un nouveau lot est en préparation.', 'A new batch is being prepared.'),
       l('Top 20 du Prix des Jeunes Entrepreneurs de l’URBIS Foundation (2026).', 'Top 20, URBIS Foundation Young Entrepreneurs Award (2026).'),
       l(
-        'Rencontre avec l’équipe d’URBIS Foundation, qui souhaite accompagner le projet.',
-        'Meeting with the URBIS Foundation team, who want to support the project.',
+        'Rencontre avec l’équipe d’URBIS, qui a dit vouloir accompagner le projet.',
+        'Meeting with the URBIS team, who said they want to support the project.',
       ),
-      l('Prochain besoin : une machine à coudre performante.', 'Next need: a reliable sewing machine.'),
+      l('Prochain besoin : une machine à coudre performante.', 'Next need: a high-performance sewing machine.'),
+    ],
+    where: [
+      {
+        title: l('En production', 'In production'),
+        text: l(
+          'Les premières ventes ont démarré : les 30 paquets du premier lot ont été vendus en octobre 2026.',
+          'First sales have started: all 30 packs of the first batch were sold in October 2026.',
+        ),
+      },
+      {
+        title: l('Nouveau lot', 'New batch'),
+        text: l('Un nouveau lot est en préparation.', 'A new batch is being prepared.'),
+      },
+      {
+        title: l('Accompagnement', 'Support'),
+        text: l(
+          'URBIS Foundation souhaite accompagner le projet.',
+          'The URBIS Foundation wants to support the project.',
+        ),
+      },
     ],
     quote: l(
       'Aucune fille ne devrait manquer l’école à cause de ses règles.',

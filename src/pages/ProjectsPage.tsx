@@ -7,7 +7,7 @@ import { ProjectCard } from '../components/cards'
 import { ContactCta } from '../components/ContactCta'
 
 export function ProjectsPage() {
-  const { lang, t } = useLanguage()
+  const { t } = useLanguage()
   usePageMeta(`${t.nav.projects} — Graa · ${profile.displayName}`, t.meta.projects)
 
   return (
@@ -23,7 +23,7 @@ export function ProjectsPage() {
         <div className="container-x">
           <div className="grid gap-6 md:grid-cols-2">
             {projects.map((project, index) => (
-              <Reveal key={project.slug} delay={index * 60}>
+              <Reveal key={project.slug} delay={index * 60} className="min-w-0">
                 <ProjectCard project={project} cover />
               </Reveal>
             ))}

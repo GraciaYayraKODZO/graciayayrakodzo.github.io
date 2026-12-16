@@ -51,14 +51,15 @@ export function CertificationsPage() {
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {visible.map((certification, index) => (
+              <div key={certification.id} className="h-full" data-filter-item="certs" data-category={certification.category}>
               <CertificationCard
-                key={certification.id}
                 certification={certification}
                 all={visible}
                 index={index}
               />
+              </div>
             ))}
           </div>
 

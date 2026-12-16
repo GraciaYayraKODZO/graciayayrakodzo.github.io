@@ -7,7 +7,7 @@ import { ButtonLink, LangLink } from './ui'
  * form: there is no backend, so the call to action is the real email address.
  */
 export function ContactCta() {
-  const { t, lang } = useLanguage()
+  const { t } = useLanguage()
 
   return (
     <section className="section bg-cream">
