@@ -32,14 +32,14 @@ body {{ font-family: 'Inter', Arial, Helvetica, sans-serif; color: #403735; font
 .photo {{ position: absolute; top: 18.3pt; left: 12.4pt; width: 83.2pt; height: 82.5pt; border-radius: 50%; overflow: hidden; background: #eabab4; }}
 .photo img {{ width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; }}
 .side {{ position: absolute; left: 11.5pt; right: 10.8pt; }}
-.side h2, .main h2 {{ font-size: 6.8pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #5b1513; margin: 0 0 2.4pt; padding: 0 0 2.2pt; border-bottom: 1px solid #eabab4; }}
+.side h2, .main h2 {{ font-size: 6.8pt; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: #5b1513; margin: 0 0 2.4pt; padding: 0 0 2.2pt; border-bottom: 1px solid #eabab4; }}
 .side p, .side ul {{ margin: 0; }}
 .side ul {{ padding-left: 8pt; }}
 .side li {{ margin-bottom: 1.6pt; }}
 .side .label {{ font-size: 6.8pt; font-weight: 700; color: #5b1513; margin: 3.4pt 0 0; }}
 .side .label:first-child {{ margin-top: 0; }}
 .main {{ position: absolute; top: 28pt; left: 192.7pt; width: 379.5pt; }}
-.kicker {{ font-family: 'Courier New', Courier, monospace; font-size: 6.5pt; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #5b1513; }}
+.kicker {{ font-family: 'Courier New', Courier, monospace; font-size: 6.5pt; font-weight: 700; letter-spacing: 0; text-transform: uppercase; color: #5b1513; }}
 .name {{ font-family: 'Times New Roman', Times, serif; font-size: 25pt; font-weight: 700; color: #302423; margin: 6pt 0 0; line-height: 1; }}
 .role {{ font-size: 8pt; color: #5d514d; margin-top: 6pt; }}
 .rule {{ height: 1px; background: #ded2ca; margin: 11pt 0 8pt; }}
@@ -66,7 +66,7 @@ FR = {
     "name": "KODZO Yayra Gracia",
     "role": "Fondatrice d’AgriFlash · Développeuse web & mobile",
     "contact_title": "Contact",
-    "contact": ["Lomé (Togo)", "kodzoyayragracia@gmail.com", "LinkedIn : yayra-gracia-kodzo", "GitHub : GraciaYayraKODZO", "graciayayrakodzo.github.io"],
+    "contact": ["Lomé (Togo)", "kodzoyayragracia@gmail.com", "LinkedIn : yayra-gracia-kodzo", "graciayayrakodzo.github.io"],
     "skills_title": "Compétences techniques",
     "skills": [
         ("Web, mobile & PWA", "HTML, CSS, JavaScript, React/Vite, Flutter/Dart"),
@@ -80,13 +80,13 @@ FR = {
     "interests_title": "Centres d’intérêt",
     "interests": "Lecture · psychologie et comportements humains · musique et chant · voyages et découverte · pétanque.",
     "profile_title": "Profil",
-    "profile": "Étudiante en développement web et mobile à iPNet Institute of Technology (2e année) et fondatrice d’AgriFlash, marketplace agritech qui relie petits producteurs et acheteurs pour réduire les pertes après récolte. J’aime transformer un problème observé en solution utile, puis apprendre au contact de ceux qui l’utilisent.",
+    "profile": "1er prix du TCC Hack & Defend 2026 avec AgriFlash, marketplace agritech reliant petits producteurs et acheteurs pour réduire les pertes après récolte. Étudiante en développement web et mobile à iPNet Institute of Technology (2e année), je conçois et développe des applications qui répondent à des problèmes concrets.",
     "projects_title": "Projets & expériences",
     "projects": [
-        ("AgriFlash — Fondatrice & développeuse principale", "Juin 2026 — aujourd’hui",
-         "Marketplace agritech reliant petits producteurs et acheteurs pour réduire les pertes après récolte. MVP construit sur mon ordinateur (React, Node.js, Express, PostgreSQL), en ligne ; à la recherche d’utilisateurs. 1er prix au TCC Hack & Defend 2026 (4 juillet 2026)."),
+        ("AgriFlash — Fondatrice et développeuse", "Juin 2026 — aujourd’hui",
+         "Marketplace agritech reliant petits producteurs et acheteurs pour réduire les pertes après récolte. Prototype (HTML/CSS/JS) conçu et développé seul, lauréat du TCC Hack & Defend 2026 ; MVP (React, Node.js, Express, PostgreSQL) construit à partir d’octobre 2026, en ligne ; à la recherche d’utilisateurs."),
         ("HANDOO — Responsable technique", "2026",
-         "Application mobile reliant clients et artisans, projet professionnel étudiant à iPNet démarré après la première année. Coordination technique, architecture et modélisation UML/Merise ; Flutter et Firebase."),
+         "Application mobile reliant clients et artisans, projet professionnel étudiant à iPNet. Coordination technique, architecture et modélisation UML/Merise ; Flutter et Firebase."),
         ("EcoComfort — Fondatrice et coordinatrice", "2026",
          "Entreprise sociale qui produit des serviettes hygiéniques lavables et réutilisables. En production : les 30 paquets du premier lot ont été vendus. Top 20 du Prix des Jeunes Entrepreneurs, URBIS Foundation."),
         ("AcadPro — Communication & prospection", "2026",
@@ -133,7 +133,7 @@ EN = {
     "name": "KODZO Yayra Gracia",
     "role": "Founder of AgriFlash · Web & mobile developer",
     "contact_title": "Contact",
-    "contact": ["Lomé (Togo)", "kodzoyayragracia@gmail.com", "LinkedIn: yayra-gracia-kodzo", "GitHub: GraciaYayraKODZO", "graciayayrakodzo.github.io"],
+    "contact": ["Lomé (Togo)", "kodzoyayragracia@gmail.com", "LinkedIn: yayra-gracia-kodzo", "graciayayrakodzo.github.io"],
     "skills_title": "Technical skills",
     "skills": [
         ("Web, mobile & PWA", "HTML, CSS, JavaScript, React/Vite, Flutter/Dart"),
@@ -147,13 +147,13 @@ EN = {
     "interests_title": "Interests",
     "interests": "Reading · psychology and human behaviour · music and singing · travel and discovery · pétanque.",
     "profile_title": "Profile",
-    "profile": "Web and mobile development student at iPNet Institute of Technology (2nd year) and founder of AgriFlash, an AgriTech marketplace connecting smallholder farmers and buyers to reduce post-harvest losses. I like turning an observed problem into a useful solution, then learning from the people who use it.",
+    "profile": "1st prize at TCC Hack & Defend 2026 with AgriFlash, an AgriTech marketplace connecting smallholder farmers and buyers to reduce post-harvest losses. A web and mobile development student at iPNet Institute of Technology (2nd year), I design and build applications that solve concrete problems.",
     "projects_title": "Projects & experience",
     "projects": [
-        ("AgriFlash — Founder & lead developer", "June 2026 — present",
-         "AgriTech marketplace connecting smallholder farmers and buyers to reduce post-harvest losses. MVP built on my own computer (React, Node.js, Express, PostgreSQL), live; looking for users. 1st prize at TCC Hack & Defend 2026 (July 4, 2026)."),
+        ("AgriFlash — Founder and developer", "June 2026 — present",
+         "AgriTech marketplace connecting smallholder farmers and buyers to reduce post-harvest losses. HTML/CSS/JS prototype designed and built on my own, winner of TCC Hack & Defend 2026; MVP (React, Node.js, Express, PostgreSQL) built from October 2026, live; looking for users."),
         ("HANDOO — Technical lead", "2026",
-         "Mobile app connecting customers and artisans, a student professional project at iPNet started after the first year. Technical coordination, architecture and UML/Merise modelling; Flutter and Firebase."),
+         "Mobile app connecting customers and artisans, a student professional project at iPNet. Technical coordination, architecture and UML/Merise modelling; Flutter and Firebase."),
         ("EcoComfort — Founder & coordinator", "2026",
          "Social enterprise producing washable, reusable sanitary pads. In production: all 30 packs of the first batch were sold. Top 20, URBIS Foundation Young Entrepreneurs Award."),
         ("AcadPro — Communications & outreach", "2026",
@@ -171,7 +171,7 @@ EN = {
     "education_title": "Education & programmes",
     "education": [
         ("iPNet Institute of Technology", "2025 — present", "Web & mobile development · 2nd year"),
-        ("English Access Scholarship Program", "2026 — 2028", "U.S. Embassy in Lomé · scholarship recipient"),
+        ("English Access Scholarship Program", "Sept 23, 2026", "U.S. Embassy in Lomé · scholarship recipient"),
         ("Baccalauréat, science track — with honors", "2025", ""),
         ("Startup Loop · Innov’Up (FEFA-TOGO)", "2026", "Selected · support ongoing at the incubator"),
         ("Nana Tech Summer Camp · Djanta Tech Hub", "2026", "3-week pre-incubation (AgriFlash team)"),

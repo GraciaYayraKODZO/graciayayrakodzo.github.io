@@ -17,7 +17,7 @@ export const timeline: TimelineItem[] = [
     date: l('Sept. — nov. 2026', 'Sept. — Nov. 2026'),
     type: 'program',
     title: l('Nana Tech Summer Camp · Djanta Tech Hub — sélection et participation', 'Nana Tech Summer Camp · Djanta Tech Hub — selection and participation'),
-    desc: l('Préincubation de trois semaines pour les femmes dans la tech, avec l’équipe AgriFlash.', 'Three-week pre-incubation for women in tech, with the AgriFlash team.'),
+    desc: l('Préincubation de trois semaines pour les femmes dans la tech, avec l’équipe AgriFlash ; construction du MVP (React, Node.js, Express, PostgreSQL).', 'Three-week pre-incubation for women in tech, with the AgriFlash team; building the MVP (React, Node.js, Express, PostgreSQL).'),
   },
   {
     id: 'ipnet-2',
@@ -49,7 +49,7 @@ export const timeline: TimelineItem[] = [
     date: l('27 août', 'Aug 27'),
     type: 'award',
     title: l('1re place au QYLC 2026', '1st place at QYLC 2026'),
-    desc: l('English Action Club, catégorie Leadership & Impact social, 1 000 000 FCFA.', 'English Action Club, Leadership & Social Impact category, 1,000,000 FCFA.'),
+    desc: l('English Action Club, catégorie Leadership & Impact social, 1\u00A0000\u00A0000\u00A0FCFA.', 'English Action Club, Leadership & Social Impact category, 1,000,000 FCFA.'),
   },
   {
     id: 'startup-loop',
@@ -76,12 +76,23 @@ export const timeline: TimelineItem[] = [
     desc: l('Avec AgriFlash, à l’UniPod de l’Université de Lomé. Prix : 100 000 FCFA et accès à RodiumAI.', 'With AgriFlash at UniPod, University of Lomé. Prize: 100,000 FCFA and RodiumAI access.'),
   },
   {
+    id: 'agriflash-prototype',
+    year: '2026',
+    date: l('Juin 2026', 'June 2026'),
+    type: 'project',
+    title: l('Naissance d’AgriFlash — prototype HTML/CSS/JS', 'AgriFlash is born — HTML/CSS/JS prototype'),
+    desc: l(
+      'Marketplace agritech reliant petits producteurs et acheteurs pour réduire les pertes après récolte. Prototype conçu et développé seul, lauréat du TCC Hack & Defend 2026 ; MVP construit à partir d’octobre 2026.',
+      'AgriTech marketplace connecting smallholder farmers and buyers to reduce post-harvest losses. Prototype designed and built on my own, winner of TCC Hack & Defend 2026; MVP built from October 2026.',
+    ),
+  },
+  {
     id: 'handoo',
     year: '2026',
     date: l('2026', '2026'),
     type: 'project',
     title: l('HANDOO — responsable technique', 'HANDOO — technical lead'),
-    desc: l('Application mobile clients–artisans, projet professionnel étudiant à iPNet, démarré après la première année.', 'Mobile app connecting clients and artisans, a student professional project at iPNet started after the first year.'),
+    desc: l('Application mobile clients–artisans, projet professionnel étudiant à iPNet.', 'Mobile app connecting clients and artisans, a student professional project at iPNet.'),
   },
   {
     id: 'juin-2026',
@@ -153,7 +164,7 @@ export const timeline: TimelineItem[] = [
     date: l('2024–2025', '2024–2025'),
     type: 'leadership',
     title: l('Club d’anglais', 'English club'),
-    desc: l('Animatrice et membre du bureau ; sélectionnée parmi 16 membres pour un échange avec des élèves néerlandais.', 'Facilitator and committee member; selected among 16 members for an exchange with Dutch students.'),
+    desc: l('Animatrice et membre du bureau du club d’anglais.', 'Facilitator and committee member of the English club.'),
   },
   {
     id: 'qylc-2023',

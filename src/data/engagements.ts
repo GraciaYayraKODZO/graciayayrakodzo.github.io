@@ -2,7 +2,115 @@ import { l } from '../lib/i18n'
 import type { Engagement } from '../lib/types'
 
 export const engagements: Engagement[] = [
+
   {
+    id: 'english-action-club',
+    org: l('English Action Club', 'English Action Club'),
+    role: l('Pilotage du club', 'Club lead'),
+    period: l('2026 — aujourd’hui', '2026 — present'),
+    intro: l(
+      'Un projet qui relie l’apprentissage de l’anglais à une formation pratique en résine époxy, pour développer la langue, l’entrepreneuriat et le leadership.',
+      'A project linking English learning with hands-on epoxy resin training, to build language, entrepreneurship and leadership skills.',
+    ),
+    bullets: [
+      l(
+        '1re place au QYLC 2026, catégorie Leadership & Impact social : 1\u00A0000\u00A0000\u00A0FCFA pour le club.',
+        '1st place at QYLC 2026, Leadership & Social Impact category: 1,000,000 FCFA for the club.',
+      ),
+    ],
+    images: [
+      {
+        src: '/photos/qylc-english-action-club.jpg',
+        caption: l('Remise du prix · English Action Club · QYLC 2026', 'Award presentation · English Action Club · QYLC 2026'),
+        alt: l(
+          'Remise du prix du QYLC 2026 à l’English Action Club',
+          'QYLC 2026 prize presentation to the English Action Club',
+        ),
+      },
+    ],
+  },
+  {
+    id: 'shift',
+    org: l('Communauté SHIFT', 'SHIFT community'),
+    role: l('Facilitatrice', 'Facilitator'),
+    period: l('2026', '2026'),
+    intro: l(
+      'Webinaire du 7 juin 2026 : « Et si votre meilleur investissement, c’était vous ? »',
+      'Webinar on June 7, 2026: “What if your best investment was you?”',
+    ),
+    bullets: [
+      l(
+        'Session inspirée d’« Au-delà du Succès » de John C. Maxwell et de ses valeurs clés.',
+        'Session based on John C. Maxwell’s “Beyond Success” and its core values.',
+      ),
+    ],
+    images: [],
+  },  {
+    id: 'echange-togo-pays-bas',
+    org: l('Échange interculturel Togo–Pays-Bas', 'Togo–Netherlands Intercultural Exchange'),
+    role: l('Ouverture internationale', 'International opening'),
+    period: l(
+      'Juillet 2025 · Lycée d’Agou × Stichting Friendshifts × Jordan Montessori Lyceum Utrecht',
+      'July 2025 · Lycée d’Agou × Stichting Friendshifts × Jordan Montessori Lyceum Utrecht',
+    ),
+    intro: l(
+      'Animatrice du club d’anglais du Lycée d’Agou, j’ai été sélectionnée pour rejoindre le comité de 16 élèves chargé de représenter l’établissement et d’accueillir une délégation du Jordan Montessori Lyceum Utrecht, lors d’un échange interculturel organisé avec Stichting Friendshifts.',
+      'As a facilitator of the English club at Lycée d’Agou, I was selected to join the 16-student committee representing the school and welcoming a delegation from Jordan Montessori Lyceum Utrecht, as part of an intercultural exchange organized with Stichting Friendshifts.',
+    ),
+    bullets: [
+      l(
+        'Animation et représentation : participation à l’accueil de la délégation, animation de chants, sketchs et activités collectives.',
+        'Hosting and facilitation: Contributed to welcoming the Dutch delegation and led songs, skits and group activities.',
+      ),
+      l(
+        'Collaboration interculturelle : échanges avec les élèves néerlandais, découverte mutuelle des cultures et réalisation d’une fresque murale symbolisant l’amitié entre les deux établissements.',
+        'Intercultural collaboration: Engaged in cultural exchanges and collaborated on a mural symbolizing the friendship between the two schools.',
+      ),
+      l(
+        'Ouverture internationale : participation aux activités de découverte du patrimoine togolais et aux rencontres organisées durant le séjour.',
+        'International exposure: Took part in cultural activities and visits highlighting Togolese heritage.',
+      ),
+      l(
+        'Prolongement du projet : participation à Team Togo Project Days avec deux autres élèves togolais, à travers des capsules vidéo culturelles et des visioconférences avec des élèves néerlandais autour du quotidien et des Objectifs de développement durable.',
+        'Project continuation: Joined Team Togo Project Days with two other Togolese students, contributing cultural video recordings and online discussions with Dutch students about everyday life and the Sustainable Development Goals.',
+      ),
+    ],
+    closing: l(
+      'Une expérience qui a renforcé ma pratique de l’anglais, ma capacité à communiquer dans un contexte interculturel et mon ouverture sur le monde.',
+      'This experience strengthened my English communication skills, intercultural awareness and international outlook.',
+    ),
+    images: [
+      {
+        src: '/photos/echange-lac-togo.webp',
+        caption: l('Traversée du lac Togo en pirogue, juillet 2025', 'Crossing Lake Togo by pirogue, July 2025'),
+        alt: l(
+          'Gracia souriante dans une pirogue sur le lac Togo, avec des élèves togolais et néerlandais',
+          'Gracia smiling in a pirogue on Lake Togo, with Togolese and Dutch students',
+        ),
+      },
+      {
+        src: '/photos/echange-auberge.webp',
+        caption: l(
+          'Activité commune avec la délégation néerlandaise, Auberge du Lac, Kpessi',
+          'Shared activity with the Dutch delegation, Auberge du Lac, Kpessi',
+        ),
+        alt: l(
+          'Activité commune sur la pelouse de l’Auberge du Lac, à Kpessi',
+          'Shared activity on the lawn of the Auberge du Lac, in Kpessi',
+        ),
+      },
+      {
+        src: '/photos/echange-tenue-traditionnelle.webp',
+        caption: l('En tenue traditionnelle, juillet 2025', 'In traditional dress, July 2025'),
+        alt: l('Gracia en tenue traditionnelle, juillet 2025', 'Gracia in traditional dress, July 2025'),
+      },
+    ],
+    link: {
+      label: l('Voir la vidéo du séjour', 'Watch the trip video'),
+      href: 'https://www.youtube.com/watch?v=9j99jt7pDEw',
+    },
+    credit: l('Vidéo : Stichting Friendshifts', 'Video: Stichting Friendshifts'),
+  },  {
     id: 'monajel',
     org: l('MoNaJeL — Mouvement National des Jeunes Leaders', 'MoNaJeL — National Movement of Young Leaders'),
     role: l('Vice-trésorière nationale · membre du premier BNJL', 'Deputy National Treasurer · member of the first BNJL'),
@@ -43,34 +151,18 @@ export const engagements: Engagement[] = [
     ],
   },
   {
-    id: 'english-action-club',
-    org: l('English Action Club', 'English Action Club'),
-    role: l('Pilotage du club', 'Club lead'),
-    period: l('2026 — aujourd’hui', '2026 — present'),
+    id: 'english-club',
+    org: l('Club d’anglais', 'English club'),
+    role: l('Animatrice, membre du bureau', 'Facilitator, committee member'),
+    period: l('2024 — 2025', '2024 — 2025'),
     intro: l(
-      'Un projet qui relie l’apprentissage de l’anglais à une formation pratique en résine époxy, pour développer la langue, l’entrepreneuriat et le leadership.',
-      'A project linking English learning with hands-on epoxy resin training, to build language, entrepreneurship and leadership skills.',
+      'Animation de séances hebdomadaires : jeux de rôle, sketchs, chansons, activités orales.',
+      'Ran weekly sessions: role plays, skits, songs and speaking activities.',
     ),
     bullets: [
-      l(
-        '1re place au QYLC 2026, catégorie Leadership & Impact social : 1 000 000 FCFA pour le club.',
-        '1st place at QYLC 2026, Leadership & Social Impact category: 1,000,000 FCFA for the club.',
-      ),
-      l(
-        'Échanges en anglais avec de jeunes leaders néerlandais sur les Objectifs de développement durable.',
-        'English exchanges with young Dutch leaders on the Sustainable Development Goals.',
-      ),
+      l('Gestion des canaux de communication du club.', 'Managed the club’s communication channels.'),
     ],
-    images: [
-      {
-        src: '/photos/qylc-english-action-club.jpg',
-        caption: l('Remise du prix · English Action Club · QYLC 2026', 'Award presentation · English Action Club · QYLC 2026'),
-        alt: l(
-          'Remise du prix du QYLC 2026 à l’English Action Club',
-          'QYLC 2026 prize presentation to the English Action Club',
-        ),
-      },
-    ],
+    images: [],
   },
   {
     id: 'cdej-bethel',
@@ -85,45 +177,6 @@ export const engagements: Engagement[] = [
       l(
         'Cheffe d’un projet communautaire d’agroécologie et d’assainissement à Agou Nyogbo, lauréat du 1er prix du Qavah Youth Leadership Challenge 2023.',
         'Led a community agroecology and sanitation project in Agou Nyogbo, winner of the 1st prize at the 2023 Qavah Youth Leadership Challenge.',
-      ),
-      l(
-        'MC bilingue français–anglais lors de la visite d’une délégation néerlandaise.',
-        'Bilingual French–English MC during a visit from a Dutch delegation.',
-      ),
-    ],
-    images: [],
-  },
-  {
-    id: 'shift',
-    org: l('Communauté SHIFT', 'SHIFT community'),
-    role: l('Facilitatrice', 'Facilitator'),
-    period: l('2026', '2026'),
-    intro: l(
-      'Webinaire du 7 juin 2026 : « Et si votre meilleur investissement, c’était vous ? »',
-      'Webinar on June 7, 2026: “What if your best investment was you?”',
-    ),
-    bullets: [
-      l(
-        'Session inspirée d’« Au-delà du Succès » de John C. Maxwell et de ses valeurs clés.',
-        'Session based on John C. Maxwell’s “Beyond Success” and its core values.',
-      ),
-    ],
-    images: [],
-  },
-  {
-    id: 'english-club',
-    org: l('Club d’anglais', 'English club'),
-    role: l('Animatrice, membre du bureau', 'Facilitator, committee member'),
-    period: l('2024 — 2025', '2024 — 2025'),
-    intro: l(
-      'Animation de séances hebdomadaires : jeux de rôle, sketchs, chansons, activités orales.',
-      'Ran weekly sessions: role plays, skits, songs and speaking activities.',
-    ),
-    bullets: [
-      l('Gestion des canaux de communication du club.', 'Managed the club’s communication channels.'),
-      l(
-        'Sélectionnée parmi 16 membres pour un échange interculturel avec des élèves néerlandais.',
-        'Selected among 16 members for an intercultural exchange with Dutch students.',
       ),
     ],
     images: [],

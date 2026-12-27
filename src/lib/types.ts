@@ -69,6 +69,9 @@ export interface Engagement {
   intro: Localized
   bullets: Localized[]
   images: { src: string; caption: Localized; alt: Localized }[]
+  link?: { label: Localized; href: string }
+  credit?: Localized
+  closing?: Localized
 }
 
 export interface PressItem {
@@ -87,6 +90,6 @@ export interface GalleryPhoto {
   src: string
   alt: Localized
   caption: Localized
-  group: 'awards' | 'agriflash' | 'qylc' | 'access' | 'leadership'
+  group: 'awards' | 'agriflash' | 'qylc' | 'access' | 'leadership' | 'exchange'
   ratio: number
 }

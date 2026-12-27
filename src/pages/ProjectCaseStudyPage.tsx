@@ -81,7 +81,7 @@ export function ProjectCaseStudyPage() {
                   key={fact.label.fr}
                   className="flex items-start justify-between gap-4 border-b border-cream/10 py-2.5 last:border-b-0"
                 >
-                  <dt className="text-[9px] font-bold uppercase tracking-[0.14em] text-blush/60">
+                  <dt className="text-[9px] font-bold uppercase tracking-[0.14em] text-blush/80">
                     {pick(fact.label, lang)}
                   </dt>
                   <dd className="text-right text-xs font-medium leading-snug text-cream">
@@ -134,6 +134,11 @@ export function ProjectCaseStudyPage() {
           </aside>
 
           <article className="max-w-3xl py-14">
+            {project.lookingFor && (
+              <div className="mb-8 border-l-2 border-coral bg-blush px-5 py-4 text-sm leading-relaxed text-wine">
+                {pick(project.lookingFor, lang)}
+              </div>
+            )}
             {project.problem && (
               <CaseBlock id="probleme" label={t.projects.problem}>
                 <p className="text-base leading-relaxed text-muted md:text-lg">

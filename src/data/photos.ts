@@ -1,7 +1,52 @@
 import { l } from '../lib/i18n'
 import type { GalleryPhoto } from '../lib/types'
 
+/**
+ * Galerie photo. L'ordre d'affichage est volontairement éditorial :
+ * la photo en tenue traditionnelle ouvre la galerie, la pirogue suit.
+ */
 export const galleryPhotos: GalleryPhoto[] = [
+  {
+    id: 'echange-tenue',
+    src: '/photos/echange-tenue-traditionnelle.webp',
+    alt: l('Gracia en tenue traditionnelle, juillet 2025', 'Gracia in traditional dress, July 2025'),
+    caption: l('Échange Togo–Pays-Bas · juillet 2025', 'Togo–Netherlands exchange · July 2025'),
+    group: 'exchange',
+    ratio: 0.75,
+  },
+  {
+    id: 'echange-lac',
+    src: '/photos/echange-lac-togo.webp',
+    alt: l(
+      'Gracia souriante dans une pirogue sur le lac Togo, avec des élèves togolais et néerlandais',
+      'Gracia smiling in a pirogue on Lake Togo, with Togolese and Dutch students',
+    ),
+    caption: l('Traversée du lac Togo en pirogue', 'Crossing Lake Togo by pirogue'),
+    group: 'exchange',
+    ratio: 0.75,
+  },
+  {
+    id: 'echange-auberge',
+    src: '/photos/echange-auberge.webp',
+    alt: l(
+      'Activité commune sur la pelouse de l’Auberge du Lac, à Kpessi',
+      'Shared activity on the lawn of the Auberge du Lac, in Kpessi',
+    ),
+    caption: l('Auberge du Lac · Kpessi', 'Auberge du Lac · Kpessi'),
+    group: 'exchange',
+    ratio: 1.3333,
+  },
+  {
+    id: 'femmes-ia-ceremonie',
+    src: '/photos/femmes-ia-award-ceremony.webp',
+    alt: l(
+      'Gracia en robe marron, avec son trophée et son tableau d’honneur Femmes et IA Awards 2026',
+      'Gracia in a brown dress, holding her trophy and Femmes et IA Awards 2026 honour board',
+    ),
+    caption: l('Femmes et IA Awards · tableau d’honneur', 'Femmes et IA Awards · honour board'),
+    group: 'awards',
+    ratio: 0.7998,
+  },
   {
     id: 'femmes-ia-award',
     src: '/photos/femmes-ia-award.webp',
@@ -14,17 +59,6 @@ export const galleryPhotos: GalleryPhoto[] = [
     ratio: 0.7998,
   },
   {
-    id: 'femmes-ia-ceremony',
-    src: '/photos/femmes-ia-award-ceremony.webp',
-    alt: l(
-      'Gracia lors de la remise des Femmes et IA Awards 2026, avec son trophée et son diplôme',
-      'Gracia at the 2026 Femmes et IA Awards ceremony, with her trophy and certificate',
-    ),
-    caption: l('Forum Femmes et IA · cérémonie 2026', 'Femmes et IA Forum · 2026 ceremony'),
-    group: 'awards',
-    ratio: 0.7998,
-  },
-  {
     id: 'tcc-cheque',
     src: '/photos/tcc-cheque-vainqueur.jpg',
     alt: l('Réception du prix du TCC Hack & Defend', 'Receiving the TCC Hack & Defend prize'),
@@ -33,48 +67,24 @@ export const galleryPhotos: GalleryPhoto[] = [
     ratio: 1.7778,
   },
   {
-    id: 'tcc-certificat',
-    src: '/photos/tcc-certificat.jpg',
-    alt: l('Certificat du TCC Hack & Defend', 'TCC Hack & Defend certificate'),
-    caption: l('Distinction · TCC Hack & Defend', 'Award · TCC Hack & Defend'),
-    group: 'awards',
-    ratio: 0.75,
-  },
-  {
     id: 'qylc-2026',
     src: '/photos/qylc-english-action-club.jpg',
     alt: l(
-      'Remise du chèque de 1 000 000 FCFA à l’English Action Club, lauréat du QYLC 2026',
-      'Presentation of the 1,000,000 FCFA cheque to QYLC 2026 winner English Action Club',
+      'Remise du chèque de 1\u00A0000\u00A0000\u00A0FCFA à l’English Action Club, lauréat du QYLC 2026',
+      'Presentation of the 1,000,000\u00A0FCFA cheque to QYLC 2026 winner English Action Club',
     ),
-    caption: l('Remise du prix · English Action Club · QYLC 2026', 'Award presentation · English Action Club · QYLC 2026'),
+    caption: l('QYLC 2026 · English Action Club', 'QYLC 2026 · English Action Club'),
     group: 'qylc',
     ratio: 1.5023,
-  },
-  {
-    id: 'qylc-cheque',
-    src: '/photos/qylc-cheque.jpg',
-    alt: l('Gracia porte le chèque de 1 000 000 FCFA du QYLC 2026', 'Gracia holding the QYLC 2026 1,000,000 FCFA cheque'),
-    caption: l('QYLC 2026 · 1 000 000 FCFA', 'QYLC 2026 · 1,000,000 FCFA'),
-    group: 'qylc',
-    ratio: 1.3333,
-  },
-  {
-    id: 'qylc-scene',
-    src: '/photos/qylc-scene.jpg',
-    alt: l('Remise du prix QYLC sur scène', 'QYLC award presentation on stage'),
-    caption: l('QYLC 2026 · scène', 'QYLC 2026 · stage'),
-    group: 'qylc',
-    ratio: 1.3333,
   },
   {
     id: 'qylc-2023',
     src: '/photos/QYLC2023.jpg',
     alt: l(
-      'Remise du chèque au groupe lauréat du premier prix du Qavah Youth Leadership Challenge 2023',
-      'First-prize cheque presentation to the winning group at the 2023 Qavah Youth Leadership Challenge',
+      'Remise du chèque de 500\u00A0000\u00A0FCFA, premier prix du Qavah Youth Leadership Challenge 2023',
+      'Presentation of the 500,000\u00A0FCFA cheque, first prize at the 2023 Qavah Youth Leadership Challenge',
     ),
-    caption: l('Qavah Youth Leadership Challenge · 1er prix · 2023', 'Qavah Youth Leadership Challenge · 1st prize · 2023'),
+    caption: l('1er prix 2023 · chèque de 500\u00A0000\u00A0FCFA', '1st prize 2023 · 500,000\u00A0FCFA cheque'),
     group: 'qylc',
     ratio: 1.3333,
   },
@@ -162,6 +172,7 @@ export const galleryPhotos: GalleryPhoto[] = [
 
 export const galleryFilters: { key: 'all' | GalleryPhoto['group']; label: { fr: string; en: string } }[] = [
   { key: 'all', label: l('Tout', 'All') },
+  { key: 'exchange', label: l('Échange Togo–Pays-Bas', 'Togo–Netherlands exchange') },
   { key: 'awards', label: l('Femmes et IA · TCC', 'Femmes et IA · TCC') },
   { key: 'qylc', label: l('QYLC', 'QYLC') },
   { key: 'agriflash', label: l('AgriFlash', 'AgriFlash') },

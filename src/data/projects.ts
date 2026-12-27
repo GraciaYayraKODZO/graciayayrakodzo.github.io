@@ -56,6 +56,7 @@ export interface Project {
   results?: Localized[]
   where?: { title: Localized; text: Localized }[]
   takeaway?: Localized
+  lookingFor?: Localized
   quote?: Localized
   gallery: ProjectGalleryImage[]
   links?: ProjectLink[]
@@ -67,7 +68,7 @@ export const projects: Project[] = [
     index: '01',
     name: 'AgriFlash',
     category: l('AgriTech', 'AgriTech'),
-    role: l('Fondatrice & développeuse principale', 'Founder & lead developer'),
+    role: l('Fondatrice et développeuse', 'Founder and developer'),
     period: l('Juin 2026 — aujourd’hui', 'June 2026 — present'),
     status: l(
       'MVP en ligne, à la recherche d’utilisateurs',
@@ -88,7 +89,7 @@ export const projects: Project[] = [
     featured: true,
     tags: ['React', 'Node.js', 'PostgreSQL', 'PWA'],
     facts: [
-      { label: l('Mon rôle', 'My role'), value: l('Fondatrice, développeuse principale', 'Founder, lead developer') },
+      { label: l('Mon rôle', 'My role'), value: l('Fondatrice et développeuse', 'Founder and developer') },
       { label: l('Période', 'Period'), value: l('Juin 2026 — aujourd’hui', 'June 2026 — present') },
       {
         label: l('Cadre', 'Context'),
@@ -122,22 +123,19 @@ export const projects: Project[] = [
       ),
     ],
     roleDetail: l(
-      'Fondatrice et développeuse principale. J’ai conçu puis construit le MVP sur mon ordinateur (React, Node.js, Express, PostgreSQL) ; il est en ligne et je cherche des utilisateurs.',
-      'Founder and lead developer. I designed and built the MVP on my own computer (React, Node.js, Express, PostgreSQL); it is live and I am looking for users.',
+      'Fondatrice et développeuse. J’ai conçu et développé seule le prototype (HTML/CSS/JS), qui a remporté le TCC Hack & Defend 2026, puis construit le MVP (React, Node.js, Express, PostgreSQL) à partir d’octobre 2026, dans le cadre du NanaTech Summer Camp.',
+      'Founder and developer. I designed and built the prototype (HTML/CSS/JS) on my own; it won TCC Hack & Defend 2026. I then built the MVP (React, Node.js, Express, PostgreSQL) from October 2026, as part of the NanaTech Summer Camp.',
     ),
     contributions: [
-      l('Conception des parcours utilisateurs et du MVP', 'Designing user journeys and the MVP'),
+      l('Conception des parcours utilisateurs et du prototype (HTML/CSS/JS)', 'Designing user journeys and the prototype (HTML/CSS/JS)'),
+      l('Prototype HTML/CSS/JS, lauréat du TCC Hack & Defend 2026', 'HTML/CSS/JS prototype, winner of TCC Hack & Defend 2026'),
       l(
-        'Développement du MVP sur mon ordinateur : React, Node.js, Express, PostgreSQL',
-        'Building the MVP on my own computer: React, Node.js, Express, PostgreSQL',
+        'Construction du MVP (React, Node.js, Express, PostgreSQL) à partir d’octobre 2026, dans le cadre du NanaTech Summer Camp',
+        'Building the MVP (React, Node.js, Express, PostgreSQL) from October 2026, as part of the NanaTech Summer Camp',
       ),
       l('Authentification, publication de surplus et de besoins, PWA', 'Authentication, surplus and need posting, PWA'),
       l('Pitch, présentations publiques, réseaux sociaux et modèle économique', 'Pitching, public presentations, social media and business model'),
       l('Recherche terrain et écoute des producteurs', 'Field research and listening to producers'),
-      l(
-        'Justine (équipe du camp) a réalisé plus de trois entretiens téléphoniques de terrain avec des producteurs.',
-        'Justine (camp team) conducted more than three field phone interviews with producers.',
-      ),
     ],
     features: [
       l('Publication d’un surplus en moins d’une minute', 'Posting a surplus in under a minute'),
@@ -152,24 +150,24 @@ export const projects: Project[] = [
       {
         date: l('Juin 2026', 'June 2026'),
         text: l(
-          'Naissance d’AgriFlash : relier les petits producteurs et les acheteurs pour réduire les pertes après récolte. Je conçois puis construis le MVP sur mon ordinateur.',
-          'AgriFlash is born: connecting smallholder farmers and buyers to reduce post-harvest losses. I design and build the MVP on my own computer.',
-        ),
-      },
-      {
-        date: l('Juin — juillet 2026', 'June — July 2026'),
-        text: l(
-          'Prototype web puis MVP fonctionnel (React, Node.js, Express, PostgreSQL).',
-          'MVP fonctionnel (React, Node.js, Express, PostgreSQL).',
+          'Naissance d’AgriFlash : relier les petits producteurs et les acheteurs pour réduire les pertes après récolte. Je conçois le prototype en HTML, CSS et JavaScript.',
+          'AgriFlash is born: connecting smallholder farmers and buyers to reduce post-harvest losses. I design the prototype in HTML, CSS and JavaScript.',
         ),
       },
       {
         date: l('4 juillet 2026', 'July 4, 2026'),
-        text: l('1er prix au TCC Hack & Defend avec le MVP.', '1st prize at TCC Hack & Defend with the MVP.'),
+        text: l('1er prix au TCC Hack & Defend avec le prototype HTML/CSS/JS.', '1st prize at TCC Hack & Defend with the HTML/CSS/JS prototype.'),
       },
       {
         date: l('Août — octobre 2026', 'August — October 2026'),
         text: l('Programme Startup Loop · Innov’Up.', 'Startup Loop · Innov’Up programme.'),
+      },
+      {
+        date: l('Octobre 2026', 'October 2026'),
+        text: l(
+          'NanaTech : construction du MVP (React, Node.js, Express, PostgreSQL) pendant la préincubation.',
+          'NanaTech: building the MVP (React, Node.js, Express, PostgreSQL) during the pre-incubation.',
+        ),
       },
     ],
     tech: [
@@ -239,7 +237,11 @@ export const projects: Project[] = [
         alt: l('Gracia écrit le parcours utilisateur d’AgriFlash au tableau', 'Gracia maps the AgriFlash user journey on a whiteboard'),
       },
     ],
-    links: [{ label: l('Voir la solution', 'See the solution'), href: 'https://agriflash-tg.com' }],
+    lookingFor: l(
+      'Nous cherchons nos premiers utilisateurs : producteurs et acheteurs au Togo.',
+      'We are looking for our first users: farmers and buyers in Togo.',
+    ),
+    links: [{ label: l('Essayer AgriFlash', 'Try AgriFlash'), href: 'https://agriflash-tg.com' }],
   },
   {
     slug: 'handoo',
@@ -286,8 +288,8 @@ export const projects: Project[] = [
       ),
     ],
     roleDetail: l(
-      'Responsable technique d’une équipe de trois étudiants, sous l’encadrement de M. Dodji EDOU. Projet démarré après ma première année à iPNet : coordination technique, architecture de l’application et modélisation UML/Merise.',
-      'Technical lead of a three-student team, supervised by Mr. Dodji EDOU. The project started after my first year at iPNet: technical coordination, app architecture and UML/Merise modelling.',
+      'Responsable technique d’une équipe de trois étudiants, sous l’encadrement de M. Dodji EDOU. Coordination technique, architecture de l’application et modélisation UML/Merise.',
+      'Technical lead of a three-student team, supervised by Mr. Dodji EDOU. Technical coordination, app architecture and UML/Merise modelling.',
     ),
     contributions: [
       l('Coordination technique de l’équipe', 'Technical coordination of the team'),

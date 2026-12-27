@@ -3,6 +3,7 @@ import { useViewer } from '../context/LightboxContext'
 import { engagements } from '../data/engagements'
 import { usePageMeta } from '../hooks/usePageMeta'
 import { pick } from '../lib/i18n'
+import { ArrowUpRight } from 'lucide-react'
 import { PageHero, Reveal } from '../components/ui'
 import { ContactCta } from '../components/ContactCta'
 
@@ -48,6 +49,31 @@ export function CommitmentsPage() {
                         </li>
                       ))}
                     </ul>
+                  )}
+
+                  {engagement.closing && (
+                    <p className="mt-5 border-l-2 border-coral pl-4 text-sm italic leading-relaxed text-wine">
+                      {pick(engagement.closing, lang)}
+                    </p>
+                  )}
+
+                  {engagement.link && (
+                    <div className="mt-7 border border-wine/15 bg-paper p-4">
+                      <a
+                        href={engagement.link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-wine hover:text-coral"
+                      >
+                        {pick(engagement.link.label, lang)}
+                        <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </a>
+                      {engagement.credit && (
+                        <p className="mt-2 text-[10px] uppercase tracking-[0.12em] text-muted">
+                          {pick(engagement.credit, lang)}
+                        </p>
+                      )}
+                    </div>
                   )}
                 </div>
 

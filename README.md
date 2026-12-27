@@ -92,7 +92,17 @@ Le projet peut être servi par **Vercel** ou **GitHub Pages** ; les deux configu
 
 `robots.txt` et `sitemap.xml` pointent vers `https://graciayayrakodzo.github.io` ; à adapter si le domaine change.
 
-## 5. Sécurité et vie privée
+## 5. Formulaire de contact
+
+Le formulaire de la page Contact envoie les messages à `kodzoyayragracia@gmail.com` via **FormSubmit** (gratuit, sans compte) :
+
+- au premier envoi, FormSubmit envoie un e-mail d'activation à cette adresse : cliquer une fois sur le lien pour activer le service ;
+- l'endpoint par défaut est `https://formsubmit.co/kodzoyayragracia@gmail.com` ;
+- pour utiliser **Formspree** à la place : créer un formulaire sur formspree.io, puis définir `VITE_FORM_ENDPOINT=https://formspree.io/f/VOTRE_ID` dans un fichier `.env` (ou dans les variables d'environnement Vercel) et relancer le build.
+
+Si l'envoi échoue, le formulaire affiche un message d'erreur avec l'adresse e-mail directe.
+
+## 6. Sécurité et vie privée
 
 - **Aucun traqueur** : ni rrweb, ni script d'enregistrement, ni appel à `designarena.ai`, ni `data-source-loc` en production.
 - Aucun cookie, aucun stockage autre que deux préférences locales (`graa-language`, `graa-petals`).
@@ -100,7 +110,7 @@ Le projet peut être servi par **Vercel** ou **GitHub Pages** ; les deux configu
 - Aucune donnée personnelle collectée ; le formulaire de contact est un simple lien `mailto:` (pas de backend).
 - PDF et images servis depuis le même domaine.
 
-## 6. Contenu
+## 7. Contenu
 
 Tout le contenu est dans `src/data/`, chaque texte est un objet `{ fr, en }` (helper `l('FR', 'EN')`). Voir `docs/CONTENU.md` pour l'inventaire, les arbitrages et les points à confirmer.
 
@@ -108,23 +118,23 @@ Tout le contenu est dans `src/data/`, chaque texte est un objet `{ fr, en }` (he
 - **Certification** : `src/data/certifications.ts` + fichier dans `public/certifications/` (+ vignette dans `previews/`), avec `ratio = largeur / hauteur`.
 - **CV** : remplacer `public/cv/CV_KODZO_Yayra_Gracia_FR.pdf` et `_EN.pdf` en conservant ces noms.
 
-## 7. Design system
+## 8. Design system
 
 - **Couleurs** : wine `#4F102A`, wine-700 `#6D1838`, oxblood `#5B1513`, coral `#EF6F87`, blush `#F5D5D9`, cream `#F6EFE8`, paper `#FBF7F3`, sage `#C4D4BC`, gold `#D6A45D`, ink `#241019`.
 - **Typographies** (auto-hébergées via Fontsource) : **Syne Variable** (titres), **DM Sans Variable** (texte), **Instrument Serif** (citations et signature « Graa »).
 - **Mouvement** : révélations, marquee, zooms, pétales ; `prefers-reduced-motion` désactive tout.
 
-## 8. Performance
+## 9. Performance
 
 - PDF.js chargé **à la demande** (`import()`), worker séparé ; le bundle principal ne contient pas PDF.js.
 - Images : `loading="lazy"` hors hero, `decoding="async"`, dimensions déclarées, portrait du hero préchargé (`fetchpriority="high"`).
 - Polices variables en `woff2`, seuls les sous-ensembles nécessaires sont téléchargés par le navigateur.
 - `framer-motion` et les fichiers inutilisés (`App.css`, `assets/react.svg`, `public/vite.svg`, `.vite-source-tags.js`) ont été retirés.
 
-## 9. Accessibilité
+## 10. Accessibilité
 
 Lien d'évitement, focus visible, libellés ARIA, navigation clavier de la visionneuse (Échap, flèches, +/−), piège de focus et restitution, `aria-pressed`/`aria-expanded`/`aria-current`, respect de `prefers-reduced-motion`.
 
-## 10. Tests
+## 11. Tests
 
 Voir `docs/TESTS.md` (tests réalisés) et `docs/RAPPORT.md` (sécurité, fichiers modifiés, points non testés).

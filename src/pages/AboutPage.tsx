@@ -32,11 +32,11 @@ export function AboutPage() {
         <div className="container-x">
           <p className="eyebrow text-coral">{t.about.storyTitle}</p>
           <div className="mt-6 grid gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
-            <h2 className="text-balance text-[clamp(1.9rem,4.2vw,3.2rem)] text-wine">
-              {t.about.story1}
-            </h2>
-            <div>
+            <div className="space-y-4">
+              <p className="text-base leading-relaxed text-ink md:text-lg">{t.about.story1}</p>
               <p className="text-base leading-relaxed text-muted md:text-lg">{t.about.story2}</p>
+            </div>
+            <div>
               <div className="mt-8 flex flex-wrap gap-2">
                 {profile.pillars.map((pillar) => (
                   <Tag key={pillar.id}>{pick(pillar.title, lang)}</Tag>

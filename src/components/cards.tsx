@@ -73,6 +73,9 @@ export function ProjectCard({
         className={cn('group block min-w-0 overflow-hidden border border-wine/20 bg-wine text-cream', className)}
       >
         <div className="image-zoom relative aspect-[16/10] overflow-hidden">
+          <span className="pointer-events-none absolute left-5 top-4 z-[3] font-display text-5xl font-extrabold leading-none text-cream/20 md:text-6xl">
+            {project.index}
+          </span>
           {project.cover ? (
             <img
               src={project.cover}
@@ -98,9 +101,6 @@ export function ProjectCard({
               className="absolute bottom-5 left-5 h-9 w-auto brightness-0 invert"
             />
           )}
-          <span className="absolute right-4 top-4 bg-cream px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em] text-wine">
-            01 / 04
-          </span>
         </div>
         <div className="grid gap-5 p-6 md:grid-cols-[1fr_auto] md:items-end md:p-8">
           <div>
@@ -197,7 +197,7 @@ export function AwardRow({ award }: { award: Award }) {
             src={award.image}
             alt={pick(award.imageAlt, lang)}
             loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            className="h-full w-full object-cover object-[50%_16%] transition-transform duration-500 group-hover:scale-105"
           />
         </button>
       )}

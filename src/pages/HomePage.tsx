@@ -11,7 +11,7 @@ import { ArrowLink, ButtonLink, Reveal, SectionHead } from '../components/ui'
 import { AwardRow, ProjectCard } from '../components/cards'
 import { ContactCta } from '../components/ContactCta'
 
-const TECH_WORDS = ['HTML', 'CSS', 'JavaScript', 'React', 'Flutter', 'Produit']
+const TECH_WORDS = ['HTML', 'CSS', 'JavaScript', 'React', 'Flutter']
 
 export function HomePage() {
   const { lang, t } = useLanguage()
@@ -78,10 +78,11 @@ function Hero() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(75%_65%_at_78%_30%,rgba(239,111,135,0.16),transparent_70%)]" />
       <div className="pointer-events-none absolute inset-y-0 left-8 hidden w-px bg-cream/10 md:block" />
       <div className="pointer-events-none absolute inset-y-0 right-8 hidden w-px bg-cream/10 md:block" />
+      <span className="hero__rail" aria-hidden="true">Portfolio · 2026 · Lomé</span>
 
       <div className="container-x relative grid gap-14 pb-16 pt-12 md:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-8 lg:pb-24">
         <div className="relative z-10">
-          <p className="hero__eyebrow eyebrow flex flex-wrap items-center gap-3 text-blush">
+          <p className="hero__eyebrow eyebrow rule-label flex flex-wrap items-center gap-3 text-blush">
             <span>{t.hero.eyebrow}</span>
             <span className="text-coral">✽</span>
             <span>{t.hero.location}</span>
@@ -145,13 +146,14 @@ function Hero() {
             </ButtonLink>
           </div>
 
-          <div className="mt-10 flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.18em] text-blush/65">
+          <div className="mt-10 flex items-center gap-4 text-[10px] font-bold uppercase tracking-[0.18em] text-blush/85">
             <span className="h-px w-10 bg-coral" />
             {t.hero.motto}
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[400px] lg:max-w-[460px]">
+        <div className="relative mx-auto w-full max-w-[400px] lg:max-w-[480px]">
+          <span className="hero__frame" aria-hidden="true" />
           <div className="pointer-events-none absolute -right-6 top-[4%] h-24 w-24 rounded-full border border-coral/50" />
           <div className="pointer-events-none absolute -left-8 bottom-[12%] h-14 w-14 rounded-full border border-coral/40" />
           <div className="hero-photo">
@@ -191,11 +193,11 @@ function Hero() {
 
       <div className="hero__strip relative border-t border-cream/15">
         <div className="container-x flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between">
-          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-blush/60">
+          <span className="text-[10px] font-bold uppercase tracking-[0.16em] text-blush/80">
             {t.hero.techLabel}
           </span>
-          <div className="flex flex-wrap gap-x-6 gap-y-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cream/80">
-            {TECH_WORDS.map((word) => (
+          <div className="flex flex-wrap gap-x-6 gap-y-1 text-[10px] font-bold uppercase tracking-[0.16em] text-cream/90">
+            {[...TECH_WORDS, lang === 'fr' ? 'Produit' : 'Product'].map((word) => (
               <span key={word}>{word}</span>
             ))}
           </div>
@@ -273,7 +275,7 @@ function ProjectsSection({
 
 function AwardsSection() {
   const { t } = useLanguage()
-  const visible = awards.slice(0, 2)
+  const visible = awards.slice(0, 3)
   return (
     <section className="section bg-blush">
       <div className="container-x">
@@ -318,7 +320,10 @@ function NowSection() {
     {
       id: 'agriflash',
       title: 'AgriFlash',
-      text: l('MVP en ligne, recherche d’utilisateurs.', 'MVP live, looking for users.'),
+      text: l(
+        'Nous cherchons nos premiers utilisateurs : producteurs et acheteurs au Togo.',
+        'We are looking for our first users: farmers and buyers in Togo.',
+      ),
       to: 'project' as const,
       params: { slug: 'agriflash' },
     },

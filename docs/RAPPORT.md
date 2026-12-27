@@ -62,6 +62,75 @@ Aucun cookie, aucun analytics, aucun appel réseau tiers au runtime (hors police
 - **Fin du rose** : les accents corail deviennent un bordeaux profond (`#8C284C`) et les surfaces blush un ivoire chaud (`#F1E6D8`) ; les remplissages et survols passent à l'or (`#D6A45D`), la signature et son trait sont crème et or. Le portfolio reste bordeaux, ivoire et or, sans rose « princesse ».
 - **Contrôles** : le bouton « Pétales » pilote désormais aussi le champ de pétales en canvas (arrêt, effacement, reprise), en plus des pétales CSS ; l'état reste mémorisé et respecte « réduire les animations ».
 
+### Galerie et photo de reconnaissance
+
+- **Photo de reconnaissance** : la photo en robe marron avec le trophée et le tableau d'honneur (`femmes-ia-award-ceremony.webp`) est désormais l'image de la distinction Femmes et IA sur la page Reconnaissance et figure dans la galerie.
+- **Galerie** : les trois photos de l'échange Togo–Pays-Bas y sont ajoutées, avec un filtre dédié. L'ordre est éditorial : tenue traditionnelle en premier, pirogue en deuxième, puis les autres moments.
+- **ZIP** : aucune capture d'écran n'est incluse ; le ZIP ne contient que les images du site, les CV, les sources et la documentation.
+
+### AgriFlash : chronologie complète
+
+- Ajout d'une entrée « Naissance d'AgriFlash — prototype HTML/CSS/JS » (juin 2026) dans le parcours, avant le prix TCC du 4 juillet 2026.
+- Vérification de cohérence sur la page projet, le parcours, l'accueil et les deux CV : le prototype HTML/CSS/JS a gagné le TCC le 4 juillet 2026, le MVP (React, Node.js, Express, PostgreSQL) a été construit à partir d'octobre 2026, il est en ligne et à la recherche d'utilisateurs.
+
+### Passe de design éditorial
+
+- Typographie resserrée (titres à -0,045 em, corps à 16,5 px), rythme de sections plus ample, filets fins au-dessus des têtes de section, repère vertical « Portfolio · 2026 · Lomé » sur le hero.
+- Portrait : cadre fin corail incliné derrière l'arche, arche élargie, index numéraque en grand sur la carte projet phare (le badge redondant a été retiré).
+- Eyebrow avec filet, étiquettes plus espacées, contraste des petits textes conservé.
+- Vérifié à 1440 px et 390 px, sans débordement.
+
+### Refonte de contenu (tour complet)
+
+- **Accueil** : nouvelle accroche (« Je développe des applications web et mobiles qui répondent à des problèmes concrets, comme AgriFlash, 1er prix du TCC Hack & Defend 2026. »), prix TCC ajouté à la reconnaissance, disponibilités (stages, jobs, bourses, collaborations) et lien cours d'anglais mis en évidence dans la carte de contact.
+- **AgriFlash** : prototype HTML/CSS/JS lauréat du TCC le 4 juillet 2026, MVP construit à partir d'octobre 2026, en ligne et à la recherche d'utilisateurs ; « sur mon ordinateur » et la phrase sur Justine ont été retirés.
+- **Échange Togo–Pays-Bas** : une seule carte, textes exacts fournis (titre, sous-titre, introduction, quatre puces, conclusion), mentions répétées retirées du club d'anglais, du CDEJ et de la chronologie ; engagements classés du plus récent au plus ancien.
+- **CV** : visionneuse simplifiée (page ajustée à la largeur, fond ivoire, seul commutateur FR/EN et bouton Télécharger), profil commençant par le prix TCC, « après la première année » retiré de HANDOO, version EN avec « French », « English » et « Sept 23, 2026 », espacements de lettres des titres supprimés pour une extraction texte propre.
+- **Distinctions** : section Presse stylée comme la page Presse ; chèque de 500 000 FCFA du 1er prix 2023 légendé comme tel.
+- **À propos** : introduction découpée en paragraphes de taille normale.
+- **Galerie** : 14 photos (doublons proches retirés), légendes courtes.
+- **Contact/pied de page** : slogan et texte répétés supprimés ; lien « Site » renommé « Portfolio ».
+- **Contraste et numérotation** : opacités des petits textes rose/gris relevées ; CV numéroté 09, Contact 10.
+- **GitHub/github.io** : tous les liens de profil et l'ancienne adresse retirés du site, des CV, du robots.txt ; sitemap supprimé en attendant le domaine final.
+- **Téléphone** : 15 routes vérifiées à 360 et 390 px, aucun débordement.
+
+### AgriFlash, liens GitHub et fichiers hébergés
+
+- **AgriFlash** : rôle « Fondatrice et développeuse » / « Founder and developer » (sans « Lead Developer »), avec la mention que le prototype a été conçu et développé seul, démarrage en juin 2026, appel « Nous cherchons nos premiers utilisateurs : producteurs et acheteurs au Togo. » / « We are looking for our first users: farmers and buyers in Togo. », bouton « Essayer AgriFlash » / « Try AgriFlash » vers https://agriflash-tg.com. La carte d'accueil reprend le même message.
+- **GitHub** : tous les liens de profil GitHub ont été retirés du site (pied de page, carte de contact, page Contact) et des CV ; la compétence « Git/GitHub » reste mentionnée comme outil.
+- **Téléphone** : aucun numéro n'était présent.
+- **Fichiers** : les CV PDF et l'image d'aperçu sont servis depuis le projet (`public/cv/`, `public/og-image.jpg`) ; les balises Open Graph et le JSON-LD n'utilisent plus l'adresse `graciayayrakodzo.github.io` (image en chemin relatif, canonical et `og:url` supprimés).
+
+### Page Contact : cours d'anglais et formulaire
+
+- Phrase « Ce que je recherche » mise à jour : « Je suis ouverte aux stages, aux jobs, aux bourses et aux collaborations. » / « I'm open to internships, jobs, scholarships and collaborations. »
+- Carte « Cours d'anglais » / « English lessons » mise en valeur (fond blush, titre, texte) avec bouton « Demander un cours » / « Request a lesson » qui présélectionne le sujet « Cours d'anglais » et fait défiler jusqu'au formulaire.
+- Formulaire à quatre champs obligatoires (nom, e-mail, sujet, message), sujet à choisir parmi cinq options traduites, envoi vers `kodzoyayragracia@gmail.com` via FormSubmit (gratuit) ; confirmation et message d'erreur avec l'adresse e-mail directe.
+- Configuration à prévoir : activer FormSubmit via l'e-mail envoyé à la première soumission, ou définir `VITE_FORM_ENDPOINT` pour Formspree (voir README, section 5).
+
+### Accueil : lien vers les cours d'anglais
+
+- Dans la carte de contact verte de l'accueil, ajout d'un lien « Je donne aussi des cours d'anglais » / « I also teach English », vers la carte « Cours d'anglais » de la page Contact (`#cours-anglais` / `#english-lessons`).
+- La carte cible a été ajoutée sur la page Contact avec un défilement automatique vers l'ancre (respect de « réduire les animations »).
+- Aucun badge ni texte de disponibilité n'a été ajouté en haut de l'accueil.
+
+### Page Engagements : échange Togo–Pays-Bas
+
+- **English Action Club** : la puce « Échanges en anglais avec de jeunes leaders néerlandais sur les Objectifs de développement durable » a été supprimée (FR et EN), le reste de la carte est inchangé.
+- **Nouvelle carte** « Échange interculturel Togo–Pays-Bas », étiquette « OUVERTURE INTERNATIONALE », datée de juillet 2025 et placée avant l'English Action Club : texte, deux puces, bouton « Voir la vidéo du séjour » (YouTube, nouvel onglet, `noopener noreferrer`) et mention « Vidéo : Stichting Friendshifts » dans le style des cartes presse. Aucun iframe, aucune capture de la vidéo.
+- **Trois photos** fournies, traitées : métadonnées EXIF (GPS compris) supprimées, conversion WebP, largeur max 1200 px, chargement différé, texte alternatif FR/EN et légendes. La première (traversée du lac Togo) occupe la place principale de la galerie.
+- Rendu vérifié en FR et EN sur ordinateur et téléphone, sans débordement.
+
+### Corrections de contenu (FR/EN)
+
+- **AgriFlash** : le prototype HTML/CSS/JS a gagné le TCC Hack & Defend le 4 juillet 2026 ; le MVP (React, Node.js, Express, PostgreSQL) a été construit à partir d'octobre 2026 dans le cadre du NanaTech. Étapes, rôle, contributions, chronologie, accueil et CV alignés.
+- **À propos** : « qu'aucun cours » (et non « que aucun cours »).
+- **Accueil** : « Product » en anglais ; la section contact porte le numéro 05.
+- **Pied de page** : point ajouté après « Inspirer. » / « Inspire. ».
+- **1 000 000 FCFA** : espaces insécables pour éviter la coupure sur deux lignes (distinctions, parcours, engagements, galerie).
+- **Vignette Femmes et IA** : recadrage vers le haut pour voir le visage et le trophée.
+- **Pétales** : désactivés à l'ouverture, réactivables depuis le bouton.
+
 ### CV : pétanque visible et cache
 
 - « Pétanque » est bien présent dans les deux PDF (contrôle du texte extrait) ; si un ancien fichier s'affichait encore, c'était un effet de cache : les liens CV portent désormais un paramètre de version (`?v=20261216`) pour forcer le chargement du nouveau PDF.

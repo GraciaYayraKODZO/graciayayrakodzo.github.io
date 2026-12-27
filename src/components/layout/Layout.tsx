@@ -10,7 +10,7 @@ function initialPetals(): boolean {
     const stored = window.localStorage.getItem('graa-petals')
     if (stored === 'on') return true
     if (stored === 'off') return false
-    return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    return false
   } catch {
     return false
   }

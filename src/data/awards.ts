@@ -12,10 +12,10 @@ export const awards: Award[] = [
       'Distinction reçue lors de la deuxième édition du Forum Femmes et Intelligence Artificielle, à Lomé.',
       'Recognition received at the second edition of the Femmes et Intelligence Artificielle Forum in Lomé.',
     ),
-    image: '/photos/femmes-ia-award.webp',
+    image: '/photos/femmes-ia-award-ceremony.webp',
     imageAlt: l(
-      'Gracia présente son trophée et son diplôme Femmes et IA Awards 2026',
-      'Gracia holding her Femmes et IA Awards 2026 trophy and certificate',
+      'Gracia en robe marron, avec son trophée et son tableau d’honneur Femmes et IA Awards 2026',
+      'Gracia in a brown dress, holding her trophy and Femmes et IA Awards 2026 honour board',
     ),
     link: {
       label: l("Lire l’article de Secrets de la Tech", 'Read the Secrets de la Tech article'),
@@ -29,12 +29,12 @@ export const awards: Award[] = [
     title: l('1re place — QYLC 2026', '1st place — QYLC 2026'),
     place: l('Qavah Youth Leadership Challenge, Compassion International Togo', 'Qavah Youth Leadership Challenge, Compassion International Togo'),
     desc: l(
-      'Catégorie Leadership & Impact social. 1 000 000 FCFA remis à l’English Action Club pour son projet d’anglais appliqué à la formation en résine époxy.',
+      'Catégorie Leadership & Impact social. 1\u00A0000\u00A0000\u00A0FCFA remis à l’English Action Club pour son projet d’anglais appliqué à la formation en résine époxy.',
       'Leadership & Social Impact category. 1,000,000 FCFA awarded to the English Action Club for its project combining English learning and epoxy resin training.',
     ),
     image: '/photos/qylc-english-action-club.jpg',
     imageAlt: l(
-      'Remise du chèque de 1 000 000 FCFA à l’English Action Club, lauréat du QYLC 2026',
+      'Remise du chèque de 1\u00A0000\u00A0000\u00A0FCFA à l’English Action Club, lauréat du QYLC 2026',
       'Presentation of the 1,000,000 FCFA cheque to QYLC 2026 winner English Action Club',
     ),
   },
@@ -72,8 +72,8 @@ export const awards: Award[] = [
     title: l('1er prix — première édition du Qavah Youth Leadership Challenge', '1st prize — inaugural Qavah Youth Leadership Challenge'),
     place: l('Projet communautaire · CDEJ Béthel', 'Community project · CDEJ Béthel'),
     desc: l(
-      'Projet d’agroécologie et d’assainissement mené à Agou Nyogbo.',
-      'Agroecology and sanitation project carried out in Agou Nyogbo.',
+      'Projet d’agroécologie et d’assainissement mené à Agou Nyogbo. 1er prix, chèque de 500\u00A0000\u00A0FCFA.',
+      'Agroecology and sanitation project carried out in Agou Nyogbo. 1st prize, 500,000\u00A0FCFA cheque.',
     ),
     image: '/photos/QYLC2023.jpg',
     imageAlt: l(

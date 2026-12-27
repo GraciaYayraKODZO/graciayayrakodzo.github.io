@@ -1,4 +1,5 @@
 import { useLanguage } from '../context/LanguageContext'
+import { hrefFor } from '../lib/routes'
 import { profile } from '../data/profile'
 import { ButtonLink, LangLink } from './ui'
 
@@ -7,7 +8,7 @@ import { ButtonLink, LangLink } from './ui'
  * form: there is no backend, so the call to action is the real email address.
  */
 export function ContactCta() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
 
   return (
     <section className="section bg-cream">
@@ -29,6 +30,11 @@ export function ContactCta() {
               <p className="mt-5 max-w-lg text-sm leading-relaxed text-sage-deep md:text-base">
                 {t.sections.contactText}
               </p>
+              <p className="mt-3 max-w-lg text-sm font-semibold text-wine">
+                {lang === 'fr'
+                  ? 'Ouverte aux stages, aux jobs, aux bourses et aux collaborations.'
+                  : 'Open to internships, jobs, scholarships and collaborations.'}
+              </p>
             </div>
             <div className="md:justify-self-end">
               <ButtonLink to="contact" variant="wine">
@@ -43,17 +49,15 @@ export function ContactCta() {
                 >
                   LinkedIn ↗
                 </a>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-line"
-                >
-                  GitHub ↗
-                </a>
                 <LangLink to="cv" className="link-line">
                   {t.nav.cv} ↓
                 </LangLink>
+                <a
+                  href={`${hrefFor(lang, 'contact')}#${lang === 'fr' ? 'cours-anglais' : 'english-lessons'}`}
+                  className="link-line"
+                >
+                  {lang === 'fr' ? 'Je donne aussi des cours d’anglais' : 'I also teach English'}
+                </a>
               </div>
             </div>
           </div>

@@ -220,7 +220,7 @@ export function SectionHead({
   dark?: boolean
 }) {
   return (
-    <div className="mb-10 grid gap-6 md:mb-14 md:grid-cols-[1.15fr_0.85fr] md:items-end">
+    <div className={cn("mb-10 grid gap-6 border-t pt-7 md:mb-14 md:grid-cols-[1.15fr_0.85fr] md:items-end", dark ? "border-cream/15" : "border-wine/15")}>
       <div>
         <p className={cn('eyebrow', dark ? 'text-blush' : 'text-coral')}>{label}</p>
         <h2

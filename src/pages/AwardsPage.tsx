@@ -111,25 +111,28 @@ export function AwardsPage() {
             </div>
             <ArrowLink to="press">{t.common.viewAll}</ArrowLink>
           </div>
-          <div className="press-list">
+          <div className="border-t border-wine/20">
             {pressItems.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="press-item group"
+                className="group grid gap-3 border-b border-wine/20 py-7 md:grid-cols-[200px_1fr_28px] md:gap-8"
               >
                 <div>
-                  <p className="press-item__kind">{pick(item.kind, lang)}</p>
-                  <p className="press-item__source">{pick(item.source, lang)}</p>
-                  <p className="press-item__source">{pick(item.date, lang)}</p>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-coral">{pick(item.kind, lang)}</p>
+                  <p className="mt-1 text-xs text-muted">{pick(item.source, lang)}</p>
+                  <p className="text-xs text-muted">{pick(item.date, lang)}</p>
                 </div>
                 <div>
-                  <h3 className="font-display text-lg font-bold leading-snug text-wine transition-colors group-hover:text-coral md:text-xl">
+                  <h3 className="font-display text-xl font-bold leading-snug text-wine transition-colors group-hover:text-coral md:text-2xl">
                     {pick(item.title, lang)}
                   </h3>
-                  <p className="press-item__desc">{pick(item.desc, lang)}</p>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">{pick(item.desc, lang)}</p>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-wine">
+                    {pick(item.cta, lang)} <ArrowUpRight size={12} />
+                  </span>
                 </div>
                 <ArrowUpRight size={20} className="hidden text-coral md:block" />
               </a>

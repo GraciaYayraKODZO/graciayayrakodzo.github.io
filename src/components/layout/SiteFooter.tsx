@@ -27,12 +27,11 @@ export function SiteFooter() {
               {motto.map((word, index) => (
                 <span key={word} className={index === 1 ? 'block text-coral' : 'block'}>
                   {word}
-                  {index < motto.length - 1 ? '.' : ''}
+                  {'.'}
                   {index < motto.length - 1 ? ' ' : ''}
                 </span>
               ))}
             </p>
-            <p className="mt-6 max-w-sm text-sm leading-relaxed text-blush/80">{t.sections.contactText}</p>
             <Link
               to={hrefFor(lang, 'contact')}
               className="group mt-7 inline-flex items-center gap-3 border border-cream/40 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-cream transition-colors hover:bg-coral hover:text-wine"
@@ -69,16 +68,6 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a
-                  href={profile.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="link-line hover:text-cream"
-                >
-                  GitHub ↗
-                </a>
-              </li>
-              <li>
                 <a href={`mailto:${profile.email}`} className="link-line hover:text-cream">
                   {profile.email}
                 </a>
@@ -111,7 +100,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-cream/15 pt-6 text-[11px] text-blush/60">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-cream/15 pt-6 text-[11px] text-blush/80">
           <span>{t.footer.rights}</span>
           <span className="hidden md:inline">{profile.displayName}</span>
           <a href={`#top`} className="inline-flex items-center gap-2 uppercase tracking-[0.14em] hover:text-cream">
